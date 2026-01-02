@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 const Color _seedTeal = Color(0xFF11998E);
 const Color _seedIndigo = Color(0xFF0575E6);
 
+// Public color constants for use across the app
+const Color primaryColor = _seedIndigo;
+const Color secondaryColor = _seedTeal;
+
 // Common gradients used across the app
 const LinearGradient primaryGradient = LinearGradient(
   colors: [_seedTeal, _seedIndigo],
@@ -35,6 +39,12 @@ const LinearGradient pinkGradient = LinearGradient(
   end: Alignment.bottomRight,
 );
 
+const LinearGradient yogaGradient = LinearGradient(
+  colors: [Color(0xFFFF6B6B), Color(0xFFFF8E53)],
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+);
+
 ThemeData buildAppTheme() {
   // Build from seed then override specific fields via copyWith to avoid
   // passing unsupported named parameters to fromSeed.
@@ -52,8 +62,8 @@ ThemeData buildAppTheme() {
     useMaterial3: true,
     scaffoldBackgroundColor: colorScheme.surface,
     textTheme: Typography.material2021().englishLike.copyWith(
-      bodyLarge: const TextStyle(color: Colors.black87),
-    ),
+          bodyLarge: const TextStyle(color: Colors.black87),
+        ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: _seedIndigo,
       foregroundColor: Colors.white,

@@ -1,51 +1,61 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
+import '../models/yoga_models.dart';
+import '../services/yoga_service.dart';
 import 'yoga_session_screen.dart';
 import 'home_screen.dart';
 import '../widgets/offline_banner.dart';
 
-class YogaScreen extends StatelessWidget {
+class YogaScreen extends StatefulWidget {
   const YogaScreen({super.key});
 
-  static final _sessions = [
-    {
-      'title': 'Morning Flow',
-      'minutes': 15,
-      'subtitle': 'Wake up gently with gentle stretches and breathwork.',
-      'postures': [
-        {'name': 'Cat-Cow', 'desc': 'Warm the spine with slow flexion/extension.'},
-        {'name': 'Downward Dog', 'desc': 'Stretch the hamstrings and shoulders.'},
-        {'name': 'Low Lunge', 'desc': 'Open the hips and stretch the front leg.'},
-      ],
-      'gradient': purpleBlueGradient,
-    },
-    {
-      'title': 'Flex & Release',
-      'minutes': 30,
-      'subtitle': 'Improve mobility with hip and spine opening sequences.',
-      'postures': [
-        {'name': 'Pigeon Pose', 'desc': 'Deep hip opener to release tension.'},
-        {'name': 'Bridge', 'desc': 'Strengthen the back and open the chest.'},
-        {'name': 'Seated Twist', 'desc': 'Mobilize the spine and massage organs.'},
-      ],
-      'gradient': greenGradient,
-    },
-    {
-      'title': 'Power Vinyasa',
-      'minutes': 45,
-      'subtitle': 'Build strength and heat with a dynamic flow.',
-      'postures': [
-        {'name': 'Warrior II', 'desc': 'Build leg strength and stability.'},
-        {'name': 'Chaturanga', 'desc': 'Strengthen the arms and core.'},
-        {'name': 'Crow Pose', 'desc': 'Arm balance to test focus and strength.'},
-      ],
-      'gradient': orangeGradient,
-    },
-  ];
+  @override
+  State<YogaScreen> createState() => _YogaScreenState();
+}
+
+class _YogaScreenState extends State<YogaScreen> {
+  final YogaService _yogaService = YogaService();
+  List<YogaSession> _sessions = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadYogaSessions();
+  }
+
+  Future<void> _loadYogaSessions() async {
+    // Load yoga sessions from yoga service (which integrates with yoga_engine)
+    final sessions = await _yogaService.getAllSessions();
+    setState(() {
+      _sessions = sessions;
+      _isLoading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
+    if (_isLoading) {
+      return Scaffold(
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                theme.colorScheme.primary.withAlpha(235),
+                theme.colorScheme.secondary.withAlpha(15)
+              ],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
+          ),
+          child: const Center(
+            child: CircularProgressIndicator(color: Colors.white),
+          ),
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -80,11 +90,11 @@ class YogaScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    theme.colorScheme.primary,
+                    theme.colorScheme.primary.withAlpha(235),
                     theme.colorScheme.secondary.withAlpha(15)
                   ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
                 ),
               ),
               child: SafeArea(
@@ -96,11 +106,13 @@ class YogaScreen extends StatelessWidget {
                       Text('Find your flow',
                           style: theme.textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.w800,
-                              color: theme.colorScheme.onSurface)),
+                              fontSize: 24,
+                              color: Colors.white)),
                       const SizedBox(height: 6),
                       Text('Short sequences to move, breathe and reset',
                           style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurface.withAlpha(217))),
+                              color: Colors.white.withOpacity(0.9),
+                              fontSize: 15)),
                       const SizedBox(height: 18),
 
                       // horizontal session cards
@@ -109,16 +121,17 @@ class YogaScreen extends StatelessWidget {
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: _sessions.length,
-                          separatorBuilder: (_, __) => const SizedBox(width: 12),
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(width: 12),
                           itemBuilder: (context, i) {
-                            final s = _sessions[i];
-                            final gradient = s['gradient'] as LinearGradient;
+                            final session = _sessions[i];
                             return _YogaCard(
-                              title: s['title'] as String,
-                              minutes: s['minutes'] as int,
-                              subtitle: s['subtitle'] as String,
-                              gradient: gradient,
-                              onTap: () => _openSessionSheet(context, s),
+                              title: session.title,
+                              minutes: session.duration.inMinutes,
+                              subtitle: session.description,
+                              difficulty: session.difficulty,
+                              gradient: yogaGradient,
+                              onTap: () => _openSessionSheet(context, session),
                             );
                           },
                         ),
@@ -127,8 +140,10 @@ class YogaScreen extends StatelessWidget {
                       const SizedBox(height: 20),
 
                       Text('More classes',
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 18,
+                              color: Colors.white)),
                       const SizedBox(height: 8),
 
                       // list of longer classes
@@ -137,44 +152,63 @@ class YogaScreen extends StatelessWidget {
                           children: [
                             const SizedBox(height: 6),
                             _ListClassTile(
-                              icon: Icons.self_improvement,
-                              iconColor: Colors.deepPurple,
+                              icon: Icons.sports_gymnastics,
+                              iconColor: const Color(0xFFFF6B6B),
                               title: 'Relax & Restore',
-                              subtitle: 'Slow, supported sequences ideal before bed.',
+                              subtitle:
+                                  'Slow, supported sequences ideal before bed.',
                               minutes: 20,
-                              gradient: pinkGradient,
-                              onTap: () => _openSessionSheet(context, {
-                                  'title': 'Relax & Restore',
-                                  'minutes': 20,
-                                  'subtitle':
-                                      'Slow, supported sequences ideal before bed.',
-                                  'gradient': pinkGradient,
-                                  'postures': [
-                                    {'name': 'Child Pose', 'desc': 'Rest and lengthen the back.'},
-                                    {'name': 'Supported Bridge', 'desc': 'Gentle backbend with support.'},
-                                  ],
-                                }),
+                              difficulty: YogaDifficulty.beginner,
+                              gradient: yogaGradient,
+                              onTap: () => _openSessionSheet(
+                                  context,
+                                  YogaSession(
+                                    title: 'Relax & Restore',
+                                    duration: const Duration(minutes: 20),
+                                    description:
+                                        'Slow, supported sequences ideal before bed.',
+                                    difficulty: YogaDifficulty.beginner,
+                                    poses: [
+                                      YogaPose(
+                                          name: 'Child Pose',
+                                          duration:
+                                              const Duration(seconds: 90)),
+                                      YogaPose(
+                                          name: 'Supported Bridge',
+                                          duration:
+                                              const Duration(seconds: 90)),
+                                    ],
+                                  )),
                             ),
-                            const Divider(color: Colors.white12),
+                            Divider(color: Colors.white.withOpacity(0.2)),
                             _ListClassTile(
                               icon: Icons.accessibility_new,
-                              iconColor: Colors.teal,
+                              iconColor: const Color(0xFFFF8E53),
                               title: 'Core Strength',
                               subtitle:
                                   'Focused core work to stabilize your practice.',
                               minutes: 25,
-                              gradient: orangeGradient,
-                              onTap: () => _openSessionSheet(context, {
-                                'title': 'Core Strength',
-                                'minutes': 25,
-                                'subtitle':
-                                    'Focused core work to stabilize your practice.',
-                                'gradient': orangeGradient,
-                                'postures': [
-                                  {'name': 'Boat Pose', 'desc': 'Core strengthening balance.'},
-                                  {'name': 'Plank', 'desc': 'Build core and shoulder stability.'},
-                                ],
-                              }),
+                              difficulty: YogaDifficulty.intermediate,
+                              gradient: yogaGradient,
+                              onTap: () => _openSessionSheet(
+                                  context,
+                                  YogaSession(
+                                    title: 'Core Strength',
+                                    duration: const Duration(minutes: 25),
+                                    description:
+                                        'Focused core work to stabilize your practice.',
+                                    difficulty: YogaDifficulty.intermediate,
+                                    poses: [
+                                      YogaPose(
+                                          name: 'Boat Pose',
+                                          duration:
+                                              const Duration(seconds: 60)),
+                                      YogaPose(
+                                          name: 'Plank',
+                                          duration:
+                                              const Duration(seconds: 90)),
+                                    ],
+                                  )),
                             ),
                           ],
                         ),
@@ -190,15 +224,12 @@ class YogaScreen extends StatelessWidget {
     );
   }
 
-  void _openSessionSheet(BuildContext context, Map<String, Object> s) {
+  void _openSessionSheet(BuildContext context, YogaSession session) {
     showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (c) {
-        final title = s['title'] as String;
-        final minutes = s['minutes'] as int;
-        final subtitle = s['subtitle'] as String;
         return Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
@@ -208,18 +239,35 @@ class YogaScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(title,
+                    child: Text(session.title,
                         style: Theme.of(context)
                             .textTheme
                             .titleLarge
                             ?.copyWith(fontWeight: FontWeight.w800)),
                   ),
-                  Text('$minutes min',
+                  Chip(
+                    label: Text(_getDifficultyText(session.difficulty)),
+                    backgroundColor: _getDifficultyColor(session.difficulty),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const Icon(Icons.timer, size: 18),
+                  const SizedBox(width: 4),
+                  Text('${session.duration.inMinutes} min',
+                      style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(width: 16),
+                  const Icon(Icons.self_improvement, size: 18),
+                  const SizedBox(width: 4),
+                  Text('${session.poses.length} poses',
                       style: Theme.of(context).textTheme.titleMedium),
                 ],
               ),
               const SizedBox(height: 8),
-              Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+              Text(session.description,
+                  style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: 14),
               Row(
                 children: [
@@ -230,15 +278,17 @@ class YogaScreen extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12))),
-            onPressed: () {
-            Navigator.of(context).pop();
-            final postures = s['postures'] as List? ?? const [];
-            Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => YogaSessionScreen(
-                title: title,
-                minutes: minutes,
-                postures: postures)));
-            },
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        final postures = session.poses
+                            .map((p) => {'name': p.name, 'desc': p.name})
+                            .toList();
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (_) => YogaSessionScreen(
+                                title: session.title,
+                                minutes: session.duration.inMinutes,
+                                postures: postures)));
+                      },
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -254,21 +304,46 @@ class YogaScreen extends StatelessWidget {
       },
     );
   }
+
+  String _getDifficultyText(YogaDifficulty difficulty) {
+    switch (difficulty) {
+      case YogaDifficulty.beginner:
+        return 'Beginner';
+      case YogaDifficulty.intermediate:
+        return 'Intermediate';
+      case YogaDifficulty.advanced:
+        return 'Advanced';
+    }
+  }
+
+  Color _getDifficultyColor(YogaDifficulty difficulty) {
+    switch (difficulty) {
+      case YogaDifficulty.beginner:
+        return Colors.green.withOpacity(0.2);
+      case YogaDifficulty.intermediate:
+        return Colors.orange.withOpacity(0.2);
+      case YogaDifficulty.advanced:
+        return Colors.red.withOpacity(0.2);
+    }
+  }
 }
 
 class _YogaCard extends StatelessWidget {
   final String title;
   final int minutes;
   final String subtitle;
+  final YogaDifficulty difficulty;
   final LinearGradient gradient;
   final VoidCallback onTap;
 
-  const _YogaCard(
-      {required this.title,
-      required this.minutes,
-      required this.subtitle,
-      required this.gradient,
-      required this.onTap});
+  const _YogaCard({
+    required this.title,
+    required this.minutes,
+    required this.subtitle,
+    required this.difficulty,
+    required this.gradient,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -291,11 +366,34 @@ class _YogaCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 18)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(title,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 18)),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.white24,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _getDifficultyText(),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 6),
             Expanded(
                 child: Text(subtitle,
@@ -308,7 +406,7 @@ class _YogaCard extends StatelessWidget {
                     style: const TextStyle(color: Colors.white70)),
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       color: Colors.white24, shape: BoxShape.circle),
                   child: const Icon(Icons.play_arrow, color: Colors.white),
                 )
@@ -319,6 +417,17 @@ class _YogaCard extends StatelessWidget {
       ),
     );
   }
+
+  String _getDifficultyText() {
+    switch (difficulty) {
+      case YogaDifficulty.beginner:
+        return 'BEGINNER';
+      case YogaDifficulty.intermediate:
+        return 'INTER';
+      case YogaDifficulty.advanced:
+        return 'ADVANCED';
+    }
+  }
 }
 
 class _ListClassTile extends StatelessWidget {
@@ -327,6 +436,7 @@ class _ListClassTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final int minutes;
+  final YogaDifficulty difficulty;
   final LinearGradient gradient;
   final VoidCallback onTap;
 
@@ -336,6 +446,7 @@ class _ListClassTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.minutes,
+    required this.difficulty,
     required this.gradient,
     required this.onTap,
   });
@@ -348,11 +459,54 @@ class _ListClassTile extends StatelessWidget {
         backgroundColor: gradient.colors.first.withAlpha(36),
         child: Icon(icon, color: iconColor),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+      title: Row(
+        children: [
+          Expanded(
+            child: Text(title,
+                style: const TextStyle(fontWeight: FontWeight.w700)),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: _getDifficultyColor(),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              _getDifficultyText(),
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
       subtitle: Text(subtitle),
       trailing: Text('$minutes m',
           style: const TextStyle(fontWeight: FontWeight.w600)),
       onTap: onTap,
     );
+  }
+
+  String _getDifficultyText() {
+    switch (difficulty) {
+      case YogaDifficulty.beginner:
+        return 'Beginner';
+      case YogaDifficulty.intermediate:
+        return 'Inter';
+      case YogaDifficulty.advanced:
+        return 'Advanced';
+    }
+  }
+
+  Color _getDifficultyColor() {
+    switch (difficulty) {
+      case YogaDifficulty.beginner:
+        return Colors.green.withOpacity(0.2);
+      case YogaDifficulty.intermediate:
+        return Colors.orange.withOpacity(0.2);
+      case YogaDifficulty.advanced:
+        return Colors.red.withOpacity(0.2);
+    }
   }
 }

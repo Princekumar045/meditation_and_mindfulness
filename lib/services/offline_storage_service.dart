@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 /// Service for storing meditation and yoga session data offline
@@ -72,8 +73,17 @@ class OfflineStorageService {
   /// Get total meditation minutes
   static Future<int> getTotalMeditationMinutes() async {
     final sessions = await getMeditationSessions();
-    return sessions.fold<int>(
-        0, (sum, session) => sum + (session['duration'] as int? ?? 0));
+    debugPrint('📊 Total sessions found: ${sessions.length}');
+    
+    int total = 0;
+    for (var session in sessions) {
+      final duration = session['duration'] as int? ?? 0;
+      debugPrint('  Session duration: $duration minutes');
+      total += duration;
+    }
+    
+    debugPrint('📊 Total meditation minutes: $total');
+    return total;
   }
 
   /// Get meditation streak (consecutive days)
@@ -163,18 +173,42 @@ class OfflineStorageService {
   // ========== Journal Entries ==========
 
   /// Save a journal entry
-  static Future<void> saveJournalEntry({
+  static Future<int> saveJournalEntry({
     required String content,
     required DateTime timestamp,
     String? mood,
+    List<String>? tags,
+    bool? isGratitude,
   }) async {
     final box = Hive.box(_journalBoxName);
     final entryData = {
       'content': content,
       'timestamp': timestamp.toIso8601String(),
       'mood': mood,
+      'tags': tags ?? [],
+      'isGratitude': isGratitude ?? false,
     };
-    await box.add(entryData);
+    return await box.add(entryData);
+  }
+
+  /// Update a journal entry by index
+  static Future<void> updateJournalEntry({
+    required int index,
+    required String content,
+    required DateTime timestamp,
+    String? mood,
+    List<String>? tags,
+    bool? isGratitude,
+  }) async {
+    final box = Hive.box(_journalBoxName);
+    final entryData = {
+      'content': content,
+      'timestamp': timestamp.toIso8601String(),
+      'mood': mood,
+      'tags': tags ?? [],
+      'isGratitude': isGratitude ?? false,
+    };
+    await box.putAt(index, entryData);
   }
 
   /// Get all journal entries
@@ -186,6 +220,30 @@ class OfflineStorageService {
       final data = box.getAt(i);
       if (data is Map) {
         entries.add(Map<String, dynamic>.from(data));
+      }
+    }
+    
+    // Sort by timestamp (newest first)
+    entries.sort((a, b) {
+      final dateA = DateTime.parse(a['timestamp'] as String);
+      final dateB = DateTime.parse(b['timestamp'] as String);
+      return dateB.compareTo(dateA);
+    });
+    
+    return entries;
+  }
+
+  /// Get journal entries with their Hive indices
+  static Future<List<Map<String, dynamic>>> getJournalEntriesWithIndex() async {
+    final box = Hive.box(_journalBoxName);
+    final entries = <Map<String, dynamic>>[];
+    
+    for (var i = 0; i < box.length; i++) {
+      final data = box.getAt(i);
+      if (data is Map) {
+        final entry = Map<String, dynamic>.from(data);
+        entry['hiveIndex'] = i; // Store the actual Hive index
+        entries.add(entry);
       }
     }
     

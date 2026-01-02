@@ -16,7 +16,7 @@ class OnboardingScreen extends StatelessWidget {
                 child: PageView(
                   children: [
                     _buildPage(Icons.spa, 'Breathe', 'Guided breathing exercises for calm.'),
-                    _buildPage(Icons.self_improvement, 'Move', 'Simple yoga flows for energy.'),
+                    _buildPage(Icons.sports_gymnastics, 'Move', 'Simple yoga flows for energy.'),
                     _buildPage(Icons.book, 'Reflect', 'Short journaling prompts.'),
                   ],
                 ),

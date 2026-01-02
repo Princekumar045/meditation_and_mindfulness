@@ -3,6 +3,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:io' show Platform;
+import '../utils/time_formatter.dart';
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -13,6 +15,7 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
 
   bool _isInitialized = false;
+  bool _permissionsGranted = false;
 
   // Initialize the notification service
   Future<void> initialize() async {
@@ -21,7 +24,8 @@ class NotificationService {
     // Initialize timezone
     tz.initializeTimeZones();
 
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
@@ -47,23 +51,49 @@ class NotificationService {
     // You can navigate to specific screens based on payload
   }
 
-  // Request permissions (especially for iOS)
+  // Request permissions (especially for iOS and Android 13+)
   Future<bool> requestPermissions() async {
+    if (_permissionsGranted) return true;
+
     try {
-      final androidPlugin = _notifications.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
-      final iosPlugin = _notifications.resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>();
+      // Android-specific permission handling
+      final androidPlugin =
+          _notifications.resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
 
       if (androidPlugin != null) {
         try {
-          final granted = await androidPlugin.requestNotificationsPermission();
-          debugPrint('📱 Android notification permission: ${granted ?? false}');
+          // Request notification permissions (Android 13+)
+          final notificationPermission =
+              await androidPlugin.requestNotificationsPermission();
+          debugPrint(
+              '📱 Android notification permission: ${notificationPermission ?? false}');
+
+          // Request exact alarm permissions (Android 12+)
+          if (Platform.isAndroid) {
+            try {
+              final exactAlarmPermission =
+                  await androidPlugin.requestExactAlarmsPermission();
+              debugPrint(
+                  '⏰ Android exact alarm permission: ${exactAlarmPermission ?? false}');
+            } catch (e) {
+              debugPrint(
+                  '⚠️ Exact alarm permission error (may not be available on this Android version): $e');
+            }
+          }
+
+          _permissionsGranted = notificationPermission ?? false;
         } catch (e) {
-          debugPrint('⚠️ Android notification permission error (safe to ignore): $e');
-          // On emulator, this can fail safely - notifications still work
+          debugPrint(
+              '⚠️ Android notification permission error (safe to ignore on older versions): $e');
+          // On older Android versions or emulators, this can fail safely
+          _permissionsGranted = true;
         }
       }
+
+      // iOS-specific permission handling
+      final iosPlugin = _notifications.resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>();
 
       if (iosPlugin != null) {
         try {
@@ -73,107 +103,171 @@ class NotificationService {
             sound: true,
           );
           debugPrint('🍎 iOS notification permission: ${granted ?? false}');
+          _permissionsGranted = granted ?? false;
         } catch (e) {
           debugPrint('⚠️ iOS notification permission error: $e');
         }
       }
 
-      return true;
+      // If no specific platform detected, assume permissions granted
+      if (androidPlugin == null && iosPlugin == null) {
+        _permissionsGranted = true;
+      }
+
+      return _permissionsGranted;
     } catch (e) {
-      debugPrint('⚠️ Permission request error (safe to ignore on emulator): $e');
+      debugPrint('⚠️ Permission request error: $e');
+      return false;
+    }
+  }
+
+  // Check if notifications are enabled
+  Future<bool> areNotificationsEnabled() async {
+    try {
+      final androidPlugin =
+          _notifications.resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
+
+      if (androidPlugin != null) {
+        final enabled = await androidPlugin.areNotificationsEnabled();
+        return enabled ?? false;
+      }
+
+      final iosPlugin = _notifications.resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>();
+
+      if (iosPlugin != null) {
+        // iOS doesn't have a direct check method, so we assume enabled if requested
+        return _permissionsGranted;
+      }
+
+      return _permissionsGranted;
+    } catch (e) {
+      debugPrint('⚠️ Error checking notification status: $e');
       return false;
     }
   }
 
   // Show an immediate notification
-  Future<void> showNotification({
+  Future<bool> showNotification({
     required int id,
     required String title,
     required String body,
     String? payload,
   }) async {
-    const androidDetails = AndroidNotificationDetails(
-      'meditation_channel',
-      'Meditation Reminders',
-      channelDescription: 'Daily meditation and mindfulness reminders',
-      importance: Importance.high,
-      priority: Priority.high,
-      icon: '@mipmap/ic_launcher',
-    );
+    try {
+      const androidDetails = AndroidNotificationDetails(
+        'meditation_channel',
+        'Meditation Reminders',
+        channelDescription: 'Daily meditation and mindfulness reminders',
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+        playSound: true,
+        enableVibration: true,
+      );
 
-    const iosDetails = DarwinNotificationDetails(
-      presentAlert: true,
-      presentBadge: true,
-      presentSound: true,
-    );
+      const iosDetails = DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      );
 
-    const details = NotificationDetails(
-      android: androidDetails,
-      iOS: iosDetails,
-    );
+      const details = NotificationDetails(
+        android: androidDetails,
+        iOS: iosDetails,
+      );
 
-    await _notifications.show(id, title, body, details, payload: payload);
+      await _notifications.show(id, title, body, details, payload: payload);
+      debugPrint('✅ Shown notification: $title');
+      return true;
+    } catch (e) {
+      debugPrint('❌ Error showing notification: $e');
+      return false;
+    }
   }
 
   // Schedule a daily notification at a specific time
-  Future<void> scheduleDailyNotification({
+  Future<bool> scheduleDailyNotification({
     required int id,
     required String title,
     required String body,
     required TimeOfDay time,
     String? payload,
   }) async {
-    final now = DateTime.now();
-    var scheduledDate = DateTime(
-      now.year,
-      now.month,
-      now.day,
-      time.hour,
-      time.minute,
-    );
+    try {
+      // Check if permissions are granted
+      if (!_permissionsGranted) {
+        final granted = await requestPermissions();
+        if (!granted) {
+          debugPrint(
+              '⚠️ Cannot schedule notification: permissions not granted');
+          return false;
+        }
+      }
 
-    // If the time has passed today, schedule for tomorrow
-    if (scheduledDate.isBefore(now)) {
-      scheduledDate = scheduledDate.add(const Duration(days: 1));
+      final now = DateTime.now();
+      var scheduledDate = DateTime(
+        now.year,
+        now.month,
+        now.day,
+        time.hour,
+        time.minute,
+      );
+
+      // If the time has passed today, schedule for tomorrow
+      if (scheduledDate.isBefore(now)) {
+        scheduledDate = scheduledDate.add(const Duration(days: 1));
+      }
+
+      final tzScheduledDate = tz.TZDateTime.from(scheduledDate, tz.local);
+
+      const androidDetails = AndroidNotificationDetails(
+        'meditation_channel',
+        'Meditation Reminders',
+        channelDescription: 'Daily meditation and mindfulness reminders',
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+        playSound: true,
+        enableVibration: true,
+        enableLights: true,
+      );
+
+      const iosDetails = DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+        sound: 'default',
+      );
+
+      const details = NotificationDetails(
+        android: androidDetails,
+        iOS: iosDetails,
+      );
+
+      await _notifications.zonedSchedule(
+        id,
+        title,
+        body,
+        tzScheduledDate,
+        details,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        matchDateTimeComponents: DateTimeComponents.time,
+        payload: payload,
+      );
+
+      // Save reminder status
+      await _saveReminderStatus(id, true, time);
+      debugPrint(
+          '✅ Scheduled daily notification: $title at ${TimeFormatter.format12Hour(time)}');
+      return true;
+    } catch (e) {
+      debugPrint('❌ Error scheduling notification: $e');
+      return false;
     }
-
-    final tzScheduledDate = tz.TZDateTime.from(scheduledDate, tz.local);
-
-    const androidDetails = AndroidNotificationDetails(
-      'meditation_channel',
-      'Meditation Reminders',
-      channelDescription: 'Daily meditation and mindfulness reminders',
-      importance: Importance.high,
-      priority: Priority.high,
-      icon: '@mipmap/ic_launcher',
-    );
-
-    const iosDetails = DarwinNotificationDetails(
-      presentAlert: true,
-      presentBadge: true,
-      presentSound: true,
-    );
-
-    const details = NotificationDetails(
-      android: androidDetails,
-      iOS: iosDetails,
-    );
-
-    await _notifications.zonedSchedule(
-      id,
-      title,
-      body,
-      tzScheduledDate,
-      details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-      matchDateTimeComponents: DateTimeComponents.time,
-      payload: payload,
-    );
-
-    // Save reminder status
-    await _saveReminderStatus(id, true, time);
   }
 
   // Cancel a specific notification
@@ -210,7 +304,8 @@ class NotificationService {
   }
 
   // Save reminder status
-  Future<void> _saveReminderStatus(int id, bool enabled, TimeOfDay? time) async {
+  Future<void> _saveReminderStatus(
+      int id, bool enabled, TimeOfDay? time) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('reminder_$id', enabled);
     if (time != null) {

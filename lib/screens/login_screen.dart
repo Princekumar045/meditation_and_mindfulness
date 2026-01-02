@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                       CircleAvatar(
                         radius: 36,
                         backgroundColor: theme.colorScheme.primary,
-                        child: const Icon(Icons.self_improvement, size: 36, color: Colors.white),
+                        child: const Icon(Icons.spa, size: 36, color: Colors.white),
                       ),
                       const SizedBox(height: 12),
                       Text('Welcome to MindEase', textAlign: TextAlign.center, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),

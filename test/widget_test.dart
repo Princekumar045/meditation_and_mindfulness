@@ -9,11 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:meditation_and_mindfulness/main.dart';
+import 'package:meditation_and_mindfulness/services/auth_service.dart';
 
 void main() {
   testWidgets('App loads smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MindEaseApp());
+    final authService = AuthService();
+    await authService.initialize();
+    await tester.pumpWidget(MindEaseApp(authService: authService));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

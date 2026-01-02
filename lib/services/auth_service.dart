@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 
@@ -37,6 +38,13 @@ class AuthService extends ChangeNotifier {
     _userName = prefs.getString(_keyUserName);
     _authToken = prefs.getString(_keyAuthToken);
     _profilePicturePath = prefs.getString(_keyProfilePicture);
+    
+    // Validate profile picture path still exists
+    if (_profilePicturePath != null && !File(_profilePicturePath!).existsSync()) {
+      debugPrint('⚠️ Profile picture file not found, clearing path');
+      _profilePicturePath = null;
+      await prefs.remove(_keyProfilePicture);
+    }
 
     // Check if session is still valid (e.g., not expired)
     if (_isLoggedIn) {
@@ -52,6 +60,10 @@ class AuthService extends ChangeNotifier {
           await logout();
         }
       }
+      
+      debugPrint('✅ Session valid for user: $_userName ($_userEmail)');
+    } else {
+      debugPrint('ℹ️ No active session found');
     }
 
     notifyListeners();
@@ -69,10 +81,12 @@ class AuthService extends ChangeNotifier {
 
       // Basic email validation
       if (!_isValidEmail(email)) {
+        debugPrint('❌ Login failed: Invalid email format');
         throw Exception('Invalid email format');
       }
 
       if (password.length < 6) {
+        debugPrint('❌ Login failed: Password too short');
         throw Exception('Password must be at least 6 characters');
       }
 
@@ -80,6 +94,7 @@ class AuthService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       final savedName = prefs.getString('user_name');
       final savedEmail = prefs.getString('user_email');
+      final savedProfilePic = prefs.getString(_keyProfilePicture);
 
       // Use saved name if user is logging back in with same email
       final userName =
@@ -97,6 +112,13 @@ class AuthService extends ChangeNotifier {
         userName: userName,
         authToken: authToken,
       );
+      
+      // Restore profile picture if it exists for this email
+      if (savedEmail == email && savedProfilePic != null && File(savedProfilePic).existsSync()) {
+        _profilePicturePath = savedProfilePic;
+        notifyListeners();
+        debugPrint('✅ Profile picture restored: $savedProfilePic');
+      }
 
       debugPrint('✅ Login successful: $email (username: $userName)');
       return true;

@@ -402,7 +402,7 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
                                             leading: CircleAvatar(
                                               backgroundColor:
                                                   Theme.of(context).colorScheme.primary.withAlpha(20),
-                                              child: const Icon(Icons.self_improvement),
+                                              child: const Icon(Icons.sports_gymnastics),
                                             ),
                                             title: Text(name, style: const TextStyle(fontWeight: FontWeight.w700)),
                                             subtitle: Text(desc),

@@ -45,17 +45,21 @@ class _SignupScreenState extends State<SignupScreen> {
     if (value == null || value.isEmpty) {
       return 'Password is required';
     }
-    if (value.length < 8) {
-      return 'Password must be at least 8 characters';
+    if (value.length < 6) {
+      return 'Password must be at least 6 characters';
     }
-    if (!value.contains(RegExp(r'[A-Z]'))) {
-      return 'Password must contain at least one uppercase letter';
-    }
-    if (!value.contains(RegExp(r'[0-9]'))) {
-      return 'Password must contain at least one number';
-    }
-    if (!value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
-      return 'Password must contain at least one special character';
+    // Optional: Add complexity check but don't enforce all requirements
+    bool hasUpperCase = value.contains(RegExp(r'[A-Z]'));
+    bool hasLowerCase = value.contains(RegExp(r'[a-z]'));
+    bool hasNumber = value.contains(RegExp(r'[0-9]'));
+    
+    int complexityScore = 0;
+    if (hasUpperCase) complexityScore++;
+    if (hasLowerCase) complexityScore++;
+    if (hasNumber) complexityScore++;
+    
+    if (complexityScore < 2) {
+      return 'Password should contain letters and numbers';
     }
     return null;
   }
