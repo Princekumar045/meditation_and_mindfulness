@@ -258,6 +258,46 @@ class _BreathingScreenState extends State<BreathingScreen>
     );
   }
 
+  Widget _buildInfoItem(BuildContext context, IconData icon, String title, String description) {
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: Colors.white.withAlpha(31),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, size: 16, color: Colors.white),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                description,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: Colors.white.withAlpha(204),
+                  height: 1.4,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -320,7 +360,58 @@ class _BreathingScreenState extends State<BreathingScreen>
                             ),
                           ),
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 24),
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withAlpha(25),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: Colors.white.withAlpha(51),
+                              width: 1,
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(Icons.info_outline, color: Colors.white, size: 18),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    'Why Breathing Exercises?',
+                                    style: theme.textTheme.titleMedium?.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              _buildInfoItem(
+                                context,
+                                Icons.person_outline,
+                                'Who needs it:',
+                                'Anyone experiencing stress, anxiety, or seeking to improve focus, energy levels, or sleep quality. Perfect for quick calm or energy boost.',
+                              ),
+                              const SizedBox(height: 12),
+                              _buildInfoItem(
+                                context,
+                                Icons.air,
+                                'How to practice:',
+                                '1. Find a comfortable position\n2. Choose a technique\n3. Follow the visual guide\n4. Breathe through your nose\n5. Focus on the rhythm',
+                              ),
+                              const SizedBox(height: 12),
+                              _buildInfoItem(
+                                context,
+                                Icons.star_outline,
+                                'Benefits:',
+                                'Instantly reduces stress, lowers blood pressure, improves focus and mental clarity, boosts energy, and promotes better sleep.',
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 24),
                         ..._exercises.map((exercise) {
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 16),

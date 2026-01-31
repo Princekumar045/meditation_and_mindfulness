@@ -30,6 +30,11 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     'What aspect of your health are you grateful for?',
   ];
 
+  final List<String> months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -113,7 +118,10 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setDialogState) {
-            return AlertDialog(
+            return Focus(
+              skipTraversal: true,
+              canRequestFocus: false,
+              child: AlertDialog(
               title: Text(existingEntry == null ? 'New Journal Entry' : 'Edit Journal Entry'),
               content: SingleChildScrollView(
                 child: Column(
@@ -140,7 +148,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                     if (isGratitude) ...[
                       const SizedBox(height: 8),
                       const Text('Choose a prompt (optional):',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.black87)),
                       const SizedBox(height: 8),
                       Container(
                         height: 100,
@@ -184,7 +192,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
 
                     // Mood selector
                     const Text('How are you feeling?',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black87)),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
@@ -215,16 +223,23 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                     
                     // Content field
                     const Text('What\'s on your mind?',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black87)),
                     const SizedBox(height: 8),
                     TextField(
                       controller: contentController,
                       maxLines: 8,
+                      style: const TextStyle(
+                        color: Colors.black87,
+                        fontSize: 16,
+                      ),
                       decoration: InputDecoration(
                         hintText: isGratitude 
                             ? 'Write what you\'re grateful for...'
                             : 'Write your thoughts here...',
+                        hintStyle: TextStyle(color: Colors.grey[400]),
                         border: const OutlineInputBorder(),
+                        filled: true,
+                        fillColor: Colors.white,
                       ),
                       autofocus: true,
                     ),
@@ -253,11 +268,18 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                   child: Text(existingEntry == null ? 'Save' : 'Update'),
                 ),
               ],
+            ),
             );
           },
         );
       },
     );
+
+    // Dispose controller after dialog animation completes
+    // Use a small delay to ensure dialog is fully closed and no longer using the controller
+    Future.delayed(const Duration(milliseconds: 100), () {
+      contentController.dispose();
+    });
 
     if (result != null) {
       try {
@@ -310,8 +332,6 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
         }
       }
     }
-
-    contentController.dispose();
   }
 
   String _formatDate(String isoString) {
@@ -350,22 +370,26 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
   Future<void> _deleteEntry(int hiveIndex) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete Entry'),
-        content: const Text('Are you sure you want to delete this journal entry?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
+      builder: (context) => Focus(
+        skipTraversal: true,
+        canRequestFocus: false,
+        child: AlertDialog(
+          title: const Text('Delete Entry'),
+          content: const Text('Are you sure you want to delete this journal entry?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
             ),
-            child: const Text('Delete'),
-          ),
-        ],
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+              ),
+              child: const Text('Delete'),
+            ),
+          ],
+        ),
       ),
     );
 
@@ -400,10 +424,13 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Filter Entries'),
-          content: SingleChildScrollView(
-            child: Column(
+        builder: (context, setDialogState) => Focus(
+          skipTraversal: true,
+          canRequestFocus: false,
+          child: AlertDialog(
+            title: const Text('Filter Entries'),
+            content: SingleChildScrollView(
+              child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -524,6 +551,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
           ],
         ),
       ),
+      ),
     );
   }
 
@@ -582,6 +610,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
+                                color: Colors.black87,
                               ),
                             ),
                           ],
@@ -637,6 +666,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                 style: const TextStyle(
                   fontSize: 14,
                   height: 1.5,
+                  color: Colors.black87,
                 ),
                 maxLines: 5,
                 overflow: TextOverflow.ellipsis,
@@ -668,17 +698,16 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     final parts = dateKey.split('-');
     final date = DateTime(int.parse(parts[0]), int.parse(parts[1]), int.parse(parts[2]));
     final now = DateTime.now();
-    final difference = now.difference(date);
+    final difference = now.difference(date).inDays;
 
-    if (difference.inDays == 0) {
+    if (difference == 0) {
       return 'Today';
-    } else if (difference.inDays == 1) {
+    } else if (difference == 1) {
       return 'Yesterday';
-    } else if (difference.inDays < 7) {
-      const weekDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-      return weekDays[date.weekday - 1];
+    } else if (difference < 7) {
+      const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      return weekdays[date.weekday - 1];
     } else {
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       return '${months[date.month - 1]} ${date.day}, ${date.year}';
     }
   }

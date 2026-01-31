@@ -201,14 +201,6 @@ class _YogaVideoPlaybackScreenState extends State<YogaVideoPlaybackScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Duration: ${widget.video.duration.inMinutes} minutes',
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
                           'Session time: ${(_sessionSeconds / 60).floor()}m ${_sessionSeconds % 60}s',
                           style: const TextStyle(
                             color: Colors.white70,

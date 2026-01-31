@@ -78,7 +78,6 @@ class YogaProgramScreen extends StatelessWidget {
                       ),
                     ),
                     title: Text('Day ${index + 1}: ${video.title}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: Text('${video.duration.inMinutes} min'),
                     trailing: const Icon(Icons.play_circle_outline, color: primaryColor, size: 30),
                     onTap: () {
                       Navigator.push(

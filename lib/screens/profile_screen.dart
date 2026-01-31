@@ -928,13 +928,126 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             title: 'Help & Support',
                             onTap: () {
                               debugPrint('❓ Help & Support tapped');
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: const Text(
-                                      '❓ Help & Support coming soon!'),
-                                  backgroundColor: Colors.blue.shade700,
-                                  behavior: SnackBarBehavior.floating,
-                                  duration: const Duration(seconds: 2),
+                              showDialog(
+                                context: context,
+                                builder: (context) => AlertDialog(
+                                  title: Row(
+                                    children: [
+                                      Icon(Icons.help_outline, color: Colors.blue.shade700),
+                                      const SizedBox(width: 12),
+                                      const Text('Help & Support'),
+                                    ],
+                                  ),
+                                  content: SingleChildScrollView(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'We\'re here to help you!',
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black87,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 16),
+                                        const Text(
+                                          '📧 Contact Us',
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black87,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        InkWell(
+                                          onTap: () {
+                                            // Email functionality can be added here
+                                            ScaffoldMessenger.of(context).showSnackBar(
+                                              const SnackBar(
+                                                content: Text('Email: princekumar68189@gmail.com'),
+                                                duration: Duration(seconds: 3),
+                                              ),
+                                            );
+                                          },
+                                          child: Container(
+                                            padding: const EdgeInsets.all(12),
+                                            decoration: BoxDecoration(
+                                              color: Colors.blue.shade50,
+                                              borderRadius: BorderRadius.circular(8),
+                                              border: Border.all(color: Colors.blue.shade200),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Icon(Icons.email, size: 20, color: Colors.blue.shade700),
+                                                const SizedBox(width: 8),
+                                                const Expanded(
+                                                  child: Text(
+                                                    'princekumar68189@gmail.com',
+                                                    style: TextStyle(
+                                                      fontSize: 13,
+                                                      color: Colors.black87,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 16),
+                                        const Text(
+                                          '💡 Common Questions',
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black87,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        _buildHelpItem(
+                                          '🧘 How to start meditation?',
+                                          'Go to Home screen and select a meditation session.',
+                                        ),
+                                        _buildHelpItem(
+                                          '📝 Journal entries?',
+                                          'Use the Journal tab to track your thoughts and gratitude.',
+                                        ),
+                                        _buildHelpItem(
+                                          '🎯 Set goals?',
+                                          'Visit your profile to customize meditation goals.',
+                                        ),
+                                        _buildHelpItem(
+                                          '📊 Track progress?',
+                                          'Check Stats section to see your meditation streak.',
+                                        ),
+                                        const SizedBox(height: 16),
+                                        const Text(
+                                          '⏰ Support Hours',
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black87,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          'We typically respond within 24-48 hours.\nMonday - Friday: 9 AM - 6 PM (IST)',
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            color: Colors.grey[700],
+                                            height: 1.5,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(context),
+                                      child: const Text('Close'),
+                                    ),
+                                  ],
                                 ),
                               );
                             },
@@ -999,6 +1112,43 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
+}
+
+// Helper function to build help items
+Widget _buildHelpItem(String question, String answer) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            question,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            answer,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey[700],
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Statistic card widget

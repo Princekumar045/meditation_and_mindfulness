@@ -29,12 +29,12 @@ class _YogaScreenState extends State<YogaScreen> {
         imageUrl: 'https://picsum.photos/seed/p1/400/300',
         videos: [
           YogaVideo(title: 'Day 1: Gentle Start', thumbnailUrl: 'https://img.youtube.com/vi/v7AYKMP6rOE/0.jpg', duration: Duration(minutes: 10), videoUrl: 'v7AYKMP6rOE'),
-          YogaVideo(title: 'Day 2: Core Basics', thumbnailUrl: 'https://img.youtube.com/vi/tAzYHpMWDF4/0.jpg', duration: Duration(minutes: 12), videoUrl: 'tAzYHpMWDF4'),
+          YogaVideo(title: 'Day 2: Core Basics', thumbnailUrl: 'https://img.youtube.com/vi/b_TTLmmQmXU/0.jpg', duration: Duration(minutes: 12), videoUrl: 'b_TTLmmQmXU'),
           YogaVideo(title: 'Day 3: Flow & Unwind', thumbnailUrl: 'https://img.youtube.com/vi/VaoV1PrYft4/0.jpg', duration: Duration(minutes: 15), videoUrl: 'VaoV1PrYft4'),
-          YogaVideo(title: 'Day 4: Hip Openers', thumbnailUrl: 'https://img.youtube.com/vi/yHaaJqd63b0/0.jpg', duration: Duration(minutes: 10), videoUrl: 'yHaaJqd63b0'),
-          YogaVideo(title: 'Day 5: Shoulder Stretch', thumbnailUrl: 'https://img.youtube.com/vi/TfRrzLjWCo4/0.jpg', duration: Duration(minutes: 12), videoUrl: 'TfRrzLjWCo4'),
+          YogaVideo(title: 'Day 4: Hip Openers', thumbnailUrl: 'https://img.youtube.com/vi/W9SaTiFOLEQ/0.jpg', duration: Duration(minutes: 10), videoUrl: 'W9SaTiFOLEQ'),
+          YogaVideo(title: 'Day 5: Shoulder Stretch', thumbnailUrl: 'https://img.youtube.com/vi/3luPsAtMqfQ/0.jpg', duration: Duration(minutes: 12), videoUrl: '3luPsAtMqfQ'),
           YogaVideo(title: 'Day 6: Balancing Poses', thumbnailUrl: 'https://img.youtube.com/vi/oBu-pQG6sTY/0.jpg', duration: Duration(minutes: 15), videoUrl: 'oBu-pQG6sTY'),
-          YogaVideo(title: 'Day 7: Full Body Flow', thumbnailUrl: 'https://img.youtube.com/vi/dEI5fLbXR-I/0.jpg', duration: Duration(minutes: 20), videoUrl: 'dEI5fLbXR-I'),
+          YogaVideo(title: 'Day 7: Full Body Flow', thumbnailUrl: 'https://img.youtube.com/vi/Eml2xnoLpYE/0.jpg', duration: Duration(minutes: 20), videoUrl: 'Eml2xnoLpYE'),
         ]),
     YogaProgram(
         title: '5-Day Flexibility',
@@ -42,10 +42,10 @@ class _YogaScreenState extends State<YogaScreen> {
         gradient: orangeGradient,
         imageUrl: 'https://picsum.photos/seed/p2/400/300',
         videos: [
-          YogaVideo(title: 'Day 1: Hamstrings', thumbnailUrl: 'https://img.youtube.com/vi/JJpGOhDQ6s0/0.jpg', duration: Duration(minutes: 10), videoUrl: 'JJpGOhDQ6s0'),
-          YogaVideo(title: 'Day 2: Hip Flexors', thumbnailUrl: 'https://img.youtube.com/vi/M_Ci90j8IHg/0.jpg', duration: Duration(minutes: 12), videoUrl: 'M_Ci90j8IHg'),
+          YogaVideo(title: 'Day 1: Hamstrings', thumbnailUrl: 'https://img.youtube.com/vi/xOfTY39I8rU/0.jpg', duration: Duration(minutes: 10), videoUrl: 'xOfTY39I8rU'),
+          YogaVideo(title: 'Day 2: Hip Flexors', thumbnailUrl: 'https://img.youtube.com/vi/OcYulyMRdys/0.jpg', duration: Duration(minutes: 12), videoUrl: 'OcYulyMRdys'),
           YogaVideo(title: 'Day 3: Spine Mobility', thumbnailUrl: 'https://img.youtube.com/vi/4pKly2JojMw/0.jpg', duration: Duration(minutes: 15), videoUrl: '4pKly2JojMw'),
-          YogaVideo(title: 'Day 4: Shoulders & Neck', thumbnailUrl: 'https://img.youtube.com/vi/dEYgmuYxCLE/0.jpg', duration: Duration(minutes: 10), videoUrl: 'dEYgmuYxCLE'),
+          YogaVideo(title: 'Day 4: Shoulders & Neck', thumbnailUrl: 'https://img.youtube.com/vi/X3-gKPNyrTA/0.jpg', duration: Duration(minutes: 10), videoUrl: 'X3-gKPNyrTA'),
           YogaVideo(title: 'Day 5: Full Body Stretch', thumbnailUrl: 'https://img.youtube.com/vi/GLy2rYHwUqY/0.jpg', duration: Duration(minutes: 20), videoUrl: 'GLy2rYHwUqY'),
         ]),
     YogaProgram(
@@ -54,9 +54,9 @@ class _YogaScreenState extends State<YogaScreen> {
         gradient: greenGradient,
         imageUrl: 'https://picsum.photos/seed/p3/400/300',
         videos: [
-          YogaVideo(title: 'Day 1: Core Foundation', thumbnailUrl: 'https://img.youtube.com/vi/tAzYHpMWDF4/0.jpg', duration: Duration(minutes: 10), videoUrl: 'tAzYHpMWDF4'),
-          YogaVideo(title: 'Day 2: Oblique Burner', thumbnailUrl: 'https://img.youtube.com/vi/RCPBfSWJqtI/0.jpg', duration: Duration(minutes: 12), videoUrl: 'RCPBfSWJqtI'),
-          YogaVideo(title: 'Day 3: Total Core', thumbnailUrl: 'https://img.youtube.com/vi/Jf5UjTNzHWY/0.jpg', duration: Duration(minutes: 15), videoUrl: 'Jf5UjTNzHWY'),
+          YogaVideo(title: 'Day 1: Core Foundation', thumbnailUrl: 'https://img.youtube.com/vi/_Mx24iENIEY/0.jpg', duration: Duration(minutes: 10), videoUrl: '_Mx24iENIEY'),
+          YogaVideo(title: 'Day 2: Oblique Burner', thumbnailUrl: 'https://img.youtube.com/vi/jd349sJYkzs/0.jpg', duration: Duration(minutes: 12), videoUrl: 'jd349sJYkzs'),
+          YogaVideo(title: 'Day 3: Total Core', thumbnailUrl: 'https://img.youtube.com/vi/BPobdbmzY9o/0.jpg', duration: Duration(minutes: 15), videoUrl: 'BPobdbmzY9o'),
         ]),
   ];
 
@@ -67,13 +67,13 @@ class _YogaScreenState extends State<YogaScreen> {
   ];
   final List<YogaVideo> _intermediateVideos = const [
     YogaVideo(title: 'Warrior II Flow', thumbnailUrl: 'https://img.youtube.com/vi/oBu-pQG6sTY/0.jpg', duration: Duration(minutes: 8), videoUrl: 'oBu-pQG6sTY'),
-    YogaVideo(title: 'Crow Pose Tutorial', thumbnailUrl: 'https://img.youtube.com/vi/Rp9AUPIGvwg/0.jpg', duration: Duration(minutes: 10), videoUrl: 'Rp9AUPIGvwg'),
-    YogaVideo(title: 'Dolphin Pose', thumbnailUrl: 'https://img.youtube.com/vi/dEYgmuYxCLE/0.jpg', duration: Duration(minutes: 5), videoUrl: 'dEYgmuYxCLE'),
+    YogaVideo(title: 'Crow Pose Tutorial', thumbnailUrl: 'https://img.youtube.com/vi/2uBjpDLf8bw/0.jpg', duration: Duration(minutes: 10), videoUrl: '2uBjpDLf8bw'),
+    YogaVideo(title: 'Dolphin Pose', thumbnailUrl: 'https://img.youtube.com/vi/m-kFo6FdlBA/0.jpg', duration: Duration(minutes: 5), videoUrl: 'm-kFo6FdlBA'),
   ];
   final List<YogaVideo> _advancedVideos = const [
-    YogaVideo(title: 'Handstand Fundamentals', thumbnailUrl: 'https://img.youtube.com/vi/Jf5UjTNzHWY/0.jpg', duration: Duration(minutes: 15), videoUrl: 'Jf5UjTNzHWY'),
-    YogaVideo(title: 'King Pigeon Pose', thumbnailUrl: 'https://img.youtube.com/vi/M_Ci90j8IHg/0.jpg', duration: Duration(minutes: 12), videoUrl: 'M_Ci90j8IHg'),
-    YogaVideo(title: 'Firefly Pose', thumbnailUrl: 'https://img.youtube.com/vi/RCPBfSWJqtI/0.jpg', duration: Duration(minutes: 7), videoUrl: 'RCPBfSWJqtI'),
+    YogaVideo(title: 'Handstand Fundamentals', thumbnailUrl: 'https://img.youtube.com/vi/aXDxa79u0xQ/0.jpg', duration: Duration(minutes: 15), videoUrl: 'aXDxa79u0xQ'),
+    YogaVideo(title: 'King Pigeon Pose', thumbnailUrl: 'https://img.youtube.com/vi/M1gEGLtF1p0/0.jpg', duration: Duration(minutes: 12), videoUrl: 'M1gEGLtF1p0'),
+    YogaVideo(title: 'Firefly Pose', thumbnailUrl: 'https://img.youtube.com/vi/xatM_sabgvI/0.jpg', duration: Duration(minutes: 7), videoUrl: 'xatM_sabgvI'),
   ];
 
   @override
@@ -249,9 +249,8 @@ class _VideoCardState extends State<_VideoCard> {
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(widget.video.title, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 16), maxLines: 2, overflow: TextOverflow.ellipsis),
-            const SizedBox(height: 4),
-            Text('${widget.video.duration.inMinutes} min', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white.withOpacity(0.8)))
           ])),
+
           const Icon(Icons.more_vert, color: Colors.white70)
         ]));
   }

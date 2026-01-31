@@ -441,6 +441,51 @@ class _MeditationScreenState extends State<MeditationScreen> {
     _audioPlayer?.setVolume(1.0); // Always set to 100%
   }
 
+  // Helper method to build information items
+  Widget _buildInfoItem(BuildContext context, IconData icon, String title, String description) {
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: Colors.white.withAlpha(31),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            icon,
+            size: 16,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                description,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: Colors.white.withAlpha(204),
+                  height: 1.4,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -518,7 +563,64 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 16),
+
+                            // Meditation Information Section
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withAlpha(25),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: Colors.white.withAlpha(51),
+                                  width: 1,
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.info_outline,
+                                        color: Colors.white,
+                                        size: 20,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        'Why Meditation?',
+                                        style: theme.textTheme.titleSmall?.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  _buildInfoItem(
+                                    context,
+                                    Icons.person_outline,
+                                    'Who needs it?',
+                                    'Anyone seeking peace, stress relief, better focus, or improved sleep. Perfect for beginners and experienced practitioners.',
+                                  ),
+                                  const SizedBox(height: 10),
+                                  _buildInfoItem(
+                                    context,
+                                    Icons.self_improvement,
+                                    'How to meditate?',
+                                    '1. Find a quiet space\n2. Sit comfortably\n3. Close your eyes\n4. Focus on your breath\n5. Let thoughts pass without judgment',
+                                  ),
+                                  const SizedBox(height: 10),
+                                  _buildInfoItem(
+                                    context,
+                                    Icons.star_outline,
+                                    'Benefits',
+                                    'Reduces stress, improves concentration, enhances emotional well-being, and promotes better sleep quality.',
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 16),
 
                             // circular progress area
                             Center(

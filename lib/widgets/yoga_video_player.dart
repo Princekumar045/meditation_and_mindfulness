@@ -130,14 +130,6 @@ class _YogaVideoPlayerState extends State<YogaVideoPlayer> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  'Duration: ${widget.video.duration.inMinutes} min',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey[600],
-                  ),
-                ),
               ],
             ),
             // Video controls can go here
