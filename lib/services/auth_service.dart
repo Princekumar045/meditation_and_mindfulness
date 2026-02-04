@@ -1,8 +1,13 @@
+<<<<<<< HEAD
 import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+=======
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/foundation.dart';
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
 /// Authentication service for managing user sessions and authentication state
 class AuthService extends ChangeNotifier {
@@ -41,6 +46,7 @@ class AuthService extends ChangeNotifier {
     _authToken = prefs.getString(_keyAuthToken);
     _profilePicturePath = prefs.getString(_keyProfilePicture);
 
+<<<<<<< HEAD
     // Validate profile picture path still exists
     if (_profilePicturePath != null && !File(_profilePicturePath!).existsSync()) {
       debugPrint('⚠️ Profile picture file not found, clearing path');
@@ -48,6 +54,8 @@ class AuthService extends ChangeNotifier {
       await prefs.remove(_keyProfilePicture);
     }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     // Check if session is still valid (e.g., not expired)
     if (_isLoggedIn) {
       final loginTimestamp = prefs.getInt(_keyLoginTimestamp);
@@ -62,10 +70,13 @@ class AuthService extends ChangeNotifier {
           await logout();
         }
       }
+<<<<<<< HEAD
 
       debugPrint('✅ Session valid for user: $_userName ($_userEmail)');
     } else {
       debugPrint('ℹ️ No active session found');
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     }
 
     notifyListeners();
@@ -83,12 +94,18 @@ class AuthService extends ChangeNotifier {
 
       // Basic email validation
       if (!_isValidEmail(email)) {
+<<<<<<< HEAD
         debugPrint('❌ Login failed: Invalid email format');
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         throw Exception('Invalid email format');
       }
 
       if (password.length < 6) {
+<<<<<<< HEAD
         debugPrint('❌ Login failed: Password too short');
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         throw Exception('Password must be at least 6 characters');
       }
 
@@ -96,6 +113,7 @@ class AuthService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       final savedName = prefs.getString('user_name');
       final savedEmail = prefs.getString('user_email');
+<<<<<<< HEAD
       final savedProfilePic = prefs.getString(_keyProfilePicture);
 
       // Use saved name if user is logging back in with same email
@@ -103,6 +121,14 @@ class AuthService extends ChangeNotifier {
       (savedEmail == email && savedName != null && savedName.isNotEmpty)
           ? savedName
           : email.split('@').first;
+=======
+
+      // Use saved name if user is logging back in with same email
+      final userName =
+          (savedEmail == email && savedName != null && savedName.isNotEmpty)
+              ? savedName
+              : email.split('@').first;
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
       // Generate mock user data (replace with API response)
       final userId = 'user_${DateTime.now().millisecondsSinceEpoch}';
@@ -115,6 +141,7 @@ class AuthService extends ChangeNotifier {
         authToken: authToken,
       );
 
+<<<<<<< HEAD
       // Restore profile picture if it exists for this email
       if (savedEmail == email && savedProfilePic != null && File(savedProfilePic).existsSync()) {
         _profilePicturePath = savedProfilePic;
@@ -122,6 +149,8 @@ class AuthService extends ChangeNotifier {
         debugPrint('✅ Profile picture restored: $savedProfilePic');
       }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       debugPrint('✅ Login successful: $email (username: $userName)');
       return true;
     } catch (e) {
@@ -175,6 +204,7 @@ class AuthService extends ChangeNotifier {
   /// Login with Google (placeholder)
   Future<bool> loginWithGoogle() async {
     try {
+<<<<<<< HEAD
       debugPrint('🔵 Starting Google Sign-In...');
       
       // Initialize Google Sign-In
@@ -238,6 +268,16 @@ class AuthService extends ChangeNotifier {
         await prefs.setString('google_profile_picture_url', firebaseUser.photoURL!);
         debugPrint('✅ Google profile picture URL saved: ${firebaseUser.photoURL}');
       }
+=======
+      // TODO: Implement Google Sign-In
+      await Future.delayed(const Duration(seconds: 1));
+
+      // Mock Google user data
+      final userId = 'google_user_${DateTime.now().millisecondsSinceEpoch}';
+      const email = 'user@gmail.com';
+      const userName = 'Google User';
+      final authToken = _generateMockToken();
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
       await _saveAuthData(
         userId: userId,
@@ -246,6 +286,7 @@ class AuthService extends ChangeNotifier {
         authToken: authToken,
       );
 
+<<<<<<< HEAD
       debugPrint('✅ Google login successful: $email');
       debugPrint('✅ User name: $userName');
       debugPrint('✅ User ID: $userId');
@@ -270,6 +311,12 @@ class AuthService extends ChangeNotifier {
         debugPrint('   4. Android app ID matches in Google Console');
       }
       
+=======
+      debugPrint('✅ Google login successful');
+      return true;
+    } catch (e) {
+      debugPrint('❌ Google login failed: $e');
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       return false;
     }
   }
@@ -309,6 +356,7 @@ class AuthService extends ChangeNotifier {
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
 
+<<<<<<< HEAD
     // Sign out from Google if logged in via Google
     try {
       final GoogleSignIn googleSignIn = GoogleSignIn();
@@ -324,6 +372,8 @@ class AuthService extends ChangeNotifier {
       debugPrint('⚠️ Error signing out from Google/Firebase: $e');
     }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     _isLoggedIn = false;
     _userId = null;
     _userEmail = null;
@@ -336,7 +386,10 @@ class AuthService extends ChangeNotifier {
     await prefs.remove(_keyUserName);
     await prefs.remove(_keyAuthToken);
     await prefs.remove(_keyLoginTimestamp);
+<<<<<<< HEAD
     await prefs.remove('google_profile_picture_url');
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
     // Don't clear onboarding_complete to avoid showing onboarding again
     // Don't clear user data (name, email) to allow quick re-login

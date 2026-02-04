@@ -4,8 +4,11 @@ import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 import '../services/auth_service.dart';
 import '../services/offline_storage_service.dart';
+<<<<<<< HEAD
 import '../services/share_service.dart';
 import '../services/health_integration_service.dart';
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -39,16 +42,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _userName = authService.userName ?? 'User';
           _userEmail = authService.userEmail ?? '';
         });
+<<<<<<< HEAD
         debugPrint('✅ User data loaded: $_userName ($_userEmail)');
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       }
     } catch (e) {
       debugPrint('❌ Error loading user data: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
+<<<<<<< HEAD
           SnackBar(
             content: Text('⚠️ Failed to load user data: ${e.toString()}'),
             backgroundColor: Colors.orange,
             duration: const Duration(seconds: 2),
+=======
+          const SnackBar(
+            content: Text('⚠️ Failed to load user data'),
+            backgroundColor: Colors.orange,
+            duration: Duration(seconds: 2),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
           ),
         );
       }
@@ -434,11 +447,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
           return;
         }
 
+<<<<<<< HEAD
         if (newPassword.length < 6) {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('⚠️ Password must be at least 6 characters'),
+=======
+        if (newPassword.length < 8) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('⚠️ Password must be at least 8 characters'),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                 backgroundColor: Colors.orange,
               ),
             );
@@ -446,6 +467,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           return;
         }
 
+<<<<<<< HEAD
         // Check password complexity (at least 2 of: uppercase, lowercase, number)
         bool hasUpperCase = RegExp(r'[A-Z]').hasMatch(newPassword);
         bool hasLowerCase = RegExp(r'[a-z]').hasMatch(newPassword);
@@ -461,6 +483,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('⚠️ Password should contain letters and numbers'),
+=======
+        if (!RegExp(r'[A-Z]').hasMatch(newPassword)) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('⚠️ Password must contain an uppercase letter'),
+                backgroundColor: Colors.orange,
+              ),
+            );
+          }
+          return;
+        }
+
+        if (!RegExp(r'[0-9]').hasMatch(newPassword)) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('⚠️ Password must contain a number'),
+                backgroundColor: Colors.orange,
+              ),
+            );
+          }
+          return;
+        }
+
+        if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(newPassword)) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('⚠️ Password must contain a special character'),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                 backgroundColor: Colors.orange,
               ),
             );
@@ -564,6 +617,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
+<<<<<<< HEAD
+=======
+      backgroundColor: Colors.white,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       appBar: AppBar(
         backgroundColor: theme.colorScheme.primary,
         foregroundColor: Colors.white,
@@ -591,6 +648,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
       ),
+<<<<<<< HEAD
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -613,6 +671,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 // Gradient Header
                 Container(
+=======
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await _loadUserData();
+          await _loadStatistics();
+        },
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            children: [
+              // Gradient Header
+              Container(
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                 width: double.infinity,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -776,19 +847,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             children: [
                               Expanded(
                                 child: _StatCard(
+<<<<<<< HEAD
                                   icon: Icons.spa,
                                   value: '$_totalSessions',
                                   label: 'Meditations',
                                   color: const Color(0xFF667EEA),
+=======
+                                  icon: Icons.self_improvement,
+                                  value: '$_totalSessions',
+                                  label: 'Meditations',
+                                  color: Colors.purple,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                 ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: _StatCard(
+<<<<<<< HEAD
                                   icon: Icons.sports_gymnastics,
                                   value: '$_yogaSessions',
                                   label: 'Yoga',
                                   color: const Color(0xFFFF6B6B),
+=======
+                                  icon: Icons.fitness_center,
+                                  value: '$_yogaSessions',
+                                  label: 'Yoga',
+                                  color: Colors.green,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                 ),
                               ),
                             ],
@@ -798,7 +883,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             icon: Icons.book,
                             value: '$_journalEntries',
                             label: 'Journal Entries',
+<<<<<<< HEAD
                             color: const Color(0xFFF093FB),
+=======
+                            color: Colors.deepPurple,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                           ),
                         ],
                       ),
@@ -818,6 +907,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
 
                     // Profile actions card
+<<<<<<< HEAD
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -837,11 +927,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             icon: Icons.edit,
                             iconColor: theme.colorScheme.primary,
                             title: 'Edit Profile',
+=======
+                    Card(
+                      elevation: 3,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Column(
+                        children: [
+                          ListTile(
+                            leading: Icon(Icons.edit,
+                                color: theme.colorScheme.primary),
+                            title: const Text('Edit Profile',
+                                style: TextStyle(fontWeight: FontWeight.w500)),
+                            trailing: const Icon(Icons.chevron_right,
+                                color: Colors.grey),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                             onTap: () {
                               debugPrint('📝 Edit Profile tapped');
                               _editProfile();
                             },
                           ),
+<<<<<<< HEAD
                           _SettingsDivider(),
                           _SettingsTile(
                             icon: Icons.share,
@@ -864,6 +971,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             icon: Icons.notifications_outlined,
                             iconColor: Colors.amber.shade700,
                             title: 'Notifications',
+=======
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                          ListTile(
+                            leading: Icon(Icons.notifications_outlined,
+                                color: Colors.amber.shade700),
+                            title: const Text('Notifications',
+                                style: TextStyle(fontWeight: FontWeight.w500)),
+                            trailing: const Icon(Icons.chevron_right,
+                                color: Colors.grey),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                             onTap: () {
                               debugPrint('🔔 Notifications tapped');
                               ScaffoldMessenger.of(context).showSnackBar(
@@ -877,6 +994,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               );
                             },
                           ),
+<<<<<<< HEAD
                           _SettingsDivider(),
                           _SettingsTile(
                             icon: Icons.health_and_safety,
@@ -916,11 +1034,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             icon: Icons.lock_outline,
                             iconColor: Colors.green.shade700,
                             title: 'Change Password',
+=======
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                          ListTile(
+                            leading: Icon(Icons.lock_outline,
+                                color: Colors.green.shade700),
+                            title: const Text('Change Password',
+                                style: TextStyle(fontWeight: FontWeight.w500)),
+                            trailing: const Icon(Icons.chevron_right,
+                                color: Colors.grey),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                             onTap: () {
                               debugPrint('🔒 Change Password tapped');
                               _changePassword();
                             },
                           ),
+<<<<<<< HEAD
                           _SettingsDivider(),
                           _SettingsTile(
                             icon: Icons.help_outline,
@@ -1048,16 +1177,46 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       child: const Text('Close'),
                                     ),
                                   ],
+=======
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                          ListTile(
+                            leading: Icon(Icons.help_outline,
+                                color: Colors.blue.shade700),
+                            title: const Text('Help & Support',
+                                style: TextStyle(fontWeight: FontWeight.w500)),
+                            trailing: const Icon(Icons.chevron_right,
+                                color: Colors.grey),
+                            onTap: () {
+                              debugPrint('❓ Help & Support tapped');
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: const Text(
+                                      '❓ Help & Support coming soon!'),
+                                  backgroundColor: Colors.blue.shade700,
+                                  behavior: SnackBarBehavior.floating,
+                                  duration: const Duration(seconds: 2),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                 ),
                               );
                             },
                           ),
+<<<<<<< HEAD
                           _SettingsDivider(),
                           _SettingsTile(
                             icon: Icons.info_outline,
                             iconColor: Colors.purple.shade700,
                             title: 'About',
                             isLast: true,
+=======
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                          ListTile(
+                            leading: Icon(Icons.info_outline,
+                                color: Colors.purple.shade700),
+                            title: const Text('About',
+                                style: TextStyle(fontWeight: FontWeight.w500)),
+                            trailing: const Icon(Icons.chevron_right,
+                                color: Colors.grey),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                             onTap: () {
                               debugPrint('ℹ️ About tapped');
                               showAboutDialog(
@@ -1065,7 +1224,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 applicationName: 'MindEase',
                                 applicationVersion: '1.0.0',
                                 applicationIcon: Icon(
+<<<<<<< HEAD
                                   Icons.spa,
+=======
+                                  Icons.self_improvement,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                   size: 48,
                                   color: theme.colorScheme.primary,
                                 ),
@@ -1109,11 +1272,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ),
+<<<<<<< HEAD
       ),
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     );
   }
 }
 
+<<<<<<< HEAD
 // Helper function to build help items
 Widget _buildHelpItem(String question, String answer) {
   return Padding(
@@ -1151,6 +1318,8 @@ Widget _buildHelpItem(String question, String answer) {
   );
 }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 /// Statistic card widget
 class _StatCard extends StatelessWidget {
   final IconData icon;
@@ -1167,6 +1336,7 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -1183,10 +1353,18 @@ class _StatCard extends StatelessWidget {
             spreadRadius: -2,
           ),
         ],
+=======
+    return Card(
+      elevation: 4,
+      shadowColor: color.withOpacity(0.3),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
+<<<<<<< HEAD
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
@@ -1269,10 +1447,18 @@ class _SettingsTile extends StatelessWidget {
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: iconColor.withOpacity(0.1),
+=======
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
                 icon,
+<<<<<<< HEAD
                 size: 22,
                 color: iconColor,
               ),
@@ -1292,6 +1478,28 @@ class _SettingsTile extends StatelessWidget {
               Icons.chevron_right,
               color: Colors.grey.shade400,
               size: 22,
+=======
+                size: 32,
+                color: color,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey[600],
+              ),
+              textAlign: TextAlign.center,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             ),
           ],
         ),
@@ -1299,6 +1507,7 @@ class _SettingsTile extends StatelessWidget {
     );
   }
 }
+<<<<<<< HEAD
 
 // Settings Divider Widget
 class _SettingsDivider extends StatelessWidget {
@@ -1313,3 +1522,5 @@ class _SettingsDivider extends StatelessWidget {
     );
   }
 }
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9

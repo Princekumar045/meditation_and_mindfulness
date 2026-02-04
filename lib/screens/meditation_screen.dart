@@ -6,7 +6,10 @@ import 'package:just_audio/just_audio.dart';
 import '../theme.dart';
 import 'home_screen.dart';
 import '../services/offline_storage_service.dart';
+<<<<<<< HEAD
 import '../services/health_integration_service.dart';
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 import '../widgets/offline_banner.dart';
 
 class MeditationScreen extends StatefulWidget {
@@ -19,18 +22,24 @@ class MeditationScreen extends StatefulWidget {
 class _MeditationScreenState extends State<MeditationScreen> {
   final List<int> _durations = [5, 10, 15, 30]; // minutes
   int _selectedIndex = 1; // default 10 minutes
+<<<<<<< HEAD
   String _selectedCategory = 'All'; // default category
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
   Timer? _timer;
   int _remainingSeconds = 0;
   bool _isRunning = false;
   // audio
   AudioPlayer? _audioPlayer;
+<<<<<<< HEAD
   double _volume = 1.0; // Always full volume (100%)
   bool _showVolumeControl = false;
   Duration? _audioDuration;
   Duration? _audioPosition;
   String? _currentPlayingTrack;
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   // per-session audio mappings (title -> asset path as declared in pubspec.yaml)
   final Map<String, String> _sessionAssetPaths = {};
   // optional mapping from duration (minutes) to session title
@@ -41,6 +50,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
     super.initState();
     _remainingSeconds = _durations[_selectedIndex] * 60;
     _audioPlayer = AudioPlayer();
+<<<<<<< HEAD
 
     // Set initial volume
     _audioPlayer?.setVolume(_volume);
@@ -59,6 +69,8 @@ class _MeditationScreenState extends State<MeditationScreen> {
       }
     });
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     // Map session titles to assets declared in pubspec.yaml
     // Make sure these asset files exist under assets/audio/ and are listed in pubspec.yaml
     _sessionAssetPaths['Morning Calm'] = 'assets/audio/morning_meditation.mp3';
@@ -75,6 +87,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
     _durationToSessionTitle[30] = 'Sleep Meditation';
   }
 
+<<<<<<< HEAD
   // Define meditation categories
   final List<String> _categories = [
     'All',
@@ -148,6 +161,8 @@ class _MeditationScreenState extends State<MeditationScreen> {
         .toList();
   }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   @override
   void dispose() {
     _timer?.cancel();
@@ -162,6 +177,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
       return;
     }
     setState(() => _isRunning = true);
+<<<<<<< HEAD
 
     // Start audio playback when timer starts
     if (_audioPlayer != null) {
@@ -181,6 +197,8 @@ class _MeditationScreenState extends State<MeditationScreen> {
       }
     }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) {
@@ -209,9 +227,15 @@ class _MeditationScreenState extends State<MeditationScreen> {
     if (!_isRunning) return;
     _timer?.cancel();
     _timer = null;
+<<<<<<< HEAD
     // pause timer and audio playback with fade out effect
     try {
       _fadeOutAudio();
+=======
+    // pause timer and audio playback
+    try {
+      _audioPlayer?.pause();
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     } catch (e) {
       debugPrint('⚠️ Error pausing audio: $e');
     }
@@ -237,16 +261,31 @@ class _MeditationScreenState extends State<MeditationScreen> {
     }
   }
 
+<<<<<<< HEAD
   void _selectDuration(int index) {
+=======
+  void _selectDuration(int index, {bool playAudio = false}) {
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     _timer?.cancel();
     _timer = null;
     setState(() {
       _selectedIndex = index;
       _isRunning = false;
       _remainingSeconds = _durations[_selectedIndex] * 60;
+<<<<<<< HEAD
       // Clear current track so Start button will load fresh audio
       _currentPlayingTrack = null;
     });
+=======
+    });
+    if (playAudio) {
+      final minutes = _durations[index];
+      final title = _durationToSessionTitle[minutes];
+      if (title != null) {
+        _playSessionAudio(title);
+      }
+    }
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   String _formatTime(int seconds) {
@@ -255,12 +294,15 @@ class _MeditationScreenState extends State<MeditationScreen> {
     return '$m:$s';
   }
 
+<<<<<<< HEAD
   String _formatAudioDuration(Duration duration) {
     final minutes = duration.inMinutes;
     final seconds = duration.inSeconds % 60;
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   double get _progress {
     final total = _durations[_selectedIndex] * 60;
     if (total == 0) return 0.0;
@@ -269,6 +311,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
 
   Future<void> _showSessionComplete() async {
     if (!mounted) return;
+<<<<<<< HEAD
 
     // Save the completed session to offline storage
     final completedMinutes = _durations[_selectedIndex];
@@ -297,12 +340,37 @@ class _MeditationScreenState extends State<MeditationScreen> {
       debugPrint('❌ Error saving meditation session: $e');
     }
 
+=======
+    
+    // Save the completed session to offline storage
+    final completedMinutes = _durations[_selectedIndex];
+    try {
+      await OfflineStorageService.saveMeditationSession(
+        durationMinutes: completedMinutes,
+        timestamp: DateTime.now(),
+        sessionType: _durationToSessionTitle[completedMinutes],
+      );
+      debugPrint('✅ Meditation session saved: $completedMinutes minutes');
+    } catch (e) {
+      debugPrint('❌ Error saving meditation session: $e');
+    }
+    
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     // stop session audio when completed
     // Capture a local reference to the BuildContext to avoid using the
     // State object's context across an async gap.
     final localContext = context;
     await _stopAudio();
+<<<<<<< HEAD
 
+=======
+    
+    // Get updated stats
+    final totalMinutes = await OfflineStorageService.getTotalMeditationMinutes();
+    final streak = await OfflineStorageService.getMeditationStreak();
+    final totalSessions = (await OfflineStorageService.getMeditationSessions()).length;
+    
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     // Schedule the dialog to show on the next frame to avoid using
     // the State's BuildContext across an async gap.
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -315,11 +383,18 @@ class _MeditationScreenState extends State<MeditationScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+<<<<<<< HEAD
               Text(
                   'Great job! You meditated for ${_durations[_selectedIndex]} minutes.'),
               const SizedBox(height: 12),
               const Text('💾 Session saved to your progress',
                   style: TextStyle(fontSize: 12, color: Colors.green)),
+=======
+              Text('Great job! You meditated for ${_durations[_selectedIndex]} minutes.'),
+              const SizedBox(height: 12),
+              const Text('💾 Session saved to your progress', 
+                style: TextStyle(fontSize: 12, color: Colors.green)),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             ],
           ),
           actions: [
@@ -337,11 +412,18 @@ class _MeditationScreenState extends State<MeditationScreen> {
     final idx = _durations.indexOf(minutes);
     if (idx == -1) return;
     _selectDuration(idx);
+<<<<<<< HEAD
     // Store the selected track but don't auto-start
     if (title != null) {
       setState(() => _currentPlayingTrack = title);
     }
     // Don't auto-start timer - user must click Start button
+=======
+    Future.delayed(const Duration(milliseconds: 120), () {
+      _startTimer();
+      if (title != null) _playSessionAudio(title);
+    });
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   // Runtime file picking/attaching removed. Add audio files as assets in
@@ -358,6 +440,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
       await _audioPlayer?.stop();
       await _audioPlayer?.setAsset(assetPath);
       await _audioPlayer?.setLoopMode(LoopMode.one);
+<<<<<<< HEAD
 
       // Apply fade-in effect
       await _fadeInAudio();
@@ -366,6 +449,11 @@ class _MeditationScreenState extends State<MeditationScreen> {
         _currentPlayingTrack = title;
       });
       debugPrint('✅ Audio playing: $assetPath (Track: $title)');
+=======
+      await _audioPlayer?.play();
+      setState(() {});
+      debugPrint('✅ Audio playing: $assetPath');
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     } catch (e) {
       debugPrint('❌ Audio loading error for $title: $e');
       // Show snackbar after the current frame to avoid async-context use.
@@ -373,8 +461,12 @@ class _MeditationScreenState extends State<MeditationScreen> {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
           messenger.showSnackBar(const SnackBar(
+<<<<<<< HEAD
             content:
                 Text('Audio unavailable. Timer will continue without audio.'),
+=======
+            content: Text('Audio unavailable. Timer will continue without audio.'),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             duration: Duration(seconds: 2),
           ));
         });
@@ -384,6 +476,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
 
   Future<void> _stopAudio() async {
     try {
+<<<<<<< HEAD
       await _fadeOutAudio();
       await _audioPlayer?.seek(Duration.zero);
       setState(() {
@@ -484,6 +577,12 @@ class _MeditationScreenState extends State<MeditationScreen> {
         ),
       ],
     );
+=======
+      await _audioPlayer?.pause();
+      await _audioPlayer?.seek(Duration.zero);
+      setState(() {});
+    } catch (_) {}
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   @override
@@ -505,8 +604,12 @@ class _MeditationScreenState extends State<MeditationScreen> {
             final didPop = await navigator.maybePop();
             if (!didPop) {
               // Fallback: replace with Home screen so user lands on app home
+<<<<<<< HEAD
               navigator.pushReplacement(
                   MaterialPageRoute(builder: (_) => HomeScreen()));
+=======
+              navigator.pushReplacement(MaterialPageRoute(builder: (_) => HomeScreen()));
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             }
           },
         ),
@@ -542,8 +645,12 @@ class _MeditationScreenState extends State<MeditationScreen> {
                   return SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
                     child: ConstrainedBox(
+<<<<<<< HEAD
                       constraints:
                           BoxConstraints(minHeight: constraints.maxHeight),
+=======
+                      constraints: BoxConstraints(minHeight: constraints.maxHeight),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(
                           20,
@@ -563,6 +670,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                 ),
                               ),
                             ),
+<<<<<<< HEAD
                             const SizedBox(height: 16),
 
                             // Meditation Information Section
@@ -621,6 +729,9 @@ class _MeditationScreenState extends State<MeditationScreen> {
                               ),
                             ),
                             const SizedBox(height: 16),
+=======
+                            const SizedBox(height: 12),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
                             // circular progress area
                             Center(
@@ -637,6 +748,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                           value: _progress,
                                           strokeWidth: circleSize * 0.06,
                                           color: theme.colorScheme.onPrimary,
+<<<<<<< HEAD
                                           backgroundColor: theme.colorScheme
                                               .surfaceContainerHighest,
                                         ),
@@ -691,12 +803,64 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                   ),
 
                                   const SizedBox(height: 10),
+=======
+                                          backgroundColor:
+                                            theme.colorScheme.surfaceContainerHighest,
+                                        ),
+                                        // solid squircle for time display (stronger/darker, no blur)
+                                        Container(
+                                    width: circleSize * 0.72,
+                                    height: circleSize * 0.72,
+                                    decoration: BoxDecoration(
+                                      color: theme.colorScheme.surface,
+                                      borderRadius: BorderRadius.circular(26),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withAlpha(31),
+                                          blurRadius: 12,
+                                          offset: const Offset(0, 8),
+                                        )
+                                      ],
+                                    ),
+                                    child: Center(
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            _formatTime(_remainingSeconds),
+                                            style: TextStyle(
+                                                color:
+                                                    theme.colorScheme.onSurface,
+                                                fontSize: 28,
+                                                fontWeight: FontWeight.w800),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Text(
+                                            '${_durations[_selectedIndex]} min',
+                                            style: TextStyle(
+                        color: theme
+                          .colorScheme.onSurface
+                          .withAlpha(230),
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w600),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            const SizedBox(height: 10),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
                                   // control buttons
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       ElevatedButton.icon(
+<<<<<<< HEAD
                                         onPressed: _isRunning
                                             ? _pauseTimer
                                             : _startTimer,
@@ -705,6 +869,14 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                             : Icons.play_arrow),
                                         label: Text(
                                             _isRunning ? 'Pause' : 'Start'),
+=======
+                                        onPressed:
+                                            _isRunning ? _pauseTimer : _startTimer,
+                                        icon: Icon(_isRunning
+                                            ? Icons.pause
+                                            : Icons.play_arrow),
+                                        label: Text(_isRunning ? 'Pause' : 'Start'),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                         style: ElevatedButton.styleFrom(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 18, vertical: 12),
@@ -737,6 +909,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
                             ),
                             const SizedBox(height: 12),
 
+<<<<<<< HEAD
                             // Enhanced Audio Controls
                             Container(
                               padding: const EdgeInsets.all(16),
@@ -904,6 +1077,27 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                     color: Colors.white.withAlpha(242),
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 8),
+=======
+                            // session audio is configured via assets in pubspec.yaml
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: Text(
+                                _audioPlayer != null &&
+                                        _audioPlayer!.playing &&
+                                        _audioPlayer!.sequence != null
+                                    ? 'Playing session audio...'
+                                    : 'No session audio playing',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: Colors.white70,
+                                  fontStyle: FontStyle.italic,
+                                ),
+                              ),
+                            ),
+
+                                  const SizedBox(height: 18),
+
+                            // duration selector chips (modern rounded-rect style)
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                             SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               physics: const BouncingScrollPhysics(),
@@ -915,7 +1109,12 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                     child: _DurationChip(
                                       label: '${_durations[i]}m',
                                       selected: selected,
+<<<<<<< HEAD
                                       onTap: () => _selectDuration(i),
+=======
+                                      onTap: () =>
+                                          _selectDuration(i, playAudio: true),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                     ),
                                   );
                                 }),
@@ -925,6 +1124,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
                             const SizedBox(height: 18),
 
                             // recommended sessions
+<<<<<<< HEAD
                             Text(
                                 _selectedCategory == 'All'
                                     ? 'Recommended'
@@ -970,6 +1170,46 @@ class _MeditationScreenState extends State<MeditationScreen> {
                                       },
                                     ),
                                   ),
+=======
+                            Text('Recommended',
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  color: Colors.white.withAlpha(242),
+                                  fontWeight: FontWeight.w700)),
+                                  const SizedBox(height: 8),
+                            SizedBox(
+                              height: 120,
+                              child: ListView(
+                                scrollDirection: Axis.horizontal,
+                                physics: const BouncingScrollPhysics(),
+                                children: [
+                                  _SmallSessionCard(
+                                      title: 'Morning Calm',
+                                      minutes: 5,
+                                      gradient: purpleBlueGradient,
+                                      onTap: () =>
+                                          _selectAndStartForTitle(5, 'Morning Calm')),
+                                  _SmallSessionCard(
+                                      title: 'Stress Relief',
+                                      minutes: 10,
+                                      gradient: greenGradient,
+                                      onTap: () => _selectAndStartForTitle(
+                                          10, 'Stress Relief')),
+                                  _SmallSessionCard(
+                                      title: 'Deep Relaxation',
+                                      minutes: 15,
+                                      gradient: pinkGradient,
+                                      onTap: () => _selectAndStartForTitle(
+                                          15, 'Deep Relaxation')),
+                                  _SmallSessionCard(
+                                      title: 'Sleep Meditation',
+                                      minutes: 30,
+                                      gradient: primaryGradient,
+                                      onTap: () => _selectAndStartForTitle(
+                                          30, 'Sleep Meditation')),
+                                ],
+                              ),
+                            ),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                           ],
                         ),
                       ),
@@ -1009,8 +1249,14 @@ class _DurationChip extends StatelessWidget {
           gradient: selected ? primaryGradient : null,
           color: selected ? null : Colors.white.withAlpha(15),
           borderRadius: BorderRadius.circular(12),
+<<<<<<< HEAD
           border:
               selected ? null : Border.all(color: Colors.white.withAlpha(31)),
+=======
+          border: selected
+              ? null
+              : Border.all(color: Colors.white.withAlpha(31)),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
           boxShadow: selected
               ? [
                   BoxShadow(
@@ -1048,13 +1294,19 @@ class _DurationChip extends StatelessWidget {
 class _SmallSessionCard extends StatelessWidget {
   final String title;
   final int minutes;
+<<<<<<< HEAD
   final String description;
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   final LinearGradient gradient;
   final VoidCallback onTap;
   const _SmallSessionCard({
     required this.title,
     required this.minutes,
+<<<<<<< HEAD
     required this.description,
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     required this.gradient,
     required this.onTap,
   });
@@ -1084,6 +1336,7 @@ class _SmallSessionCard extends StatelessWidget {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+<<<<<<< HEAD
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(title,
@@ -1097,16 +1350,27 @@ class _SmallSessionCard extends StatelessWidget {
                           color: Colors.white70, fontSize: 12, height: 1.3),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis),
+=======
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.w700)),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                   const Spacer(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('$minutes min',
+<<<<<<< HEAD
                           style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w600)),
                       const Icon(Icons.play_arrow,
                           color: Colors.white, size: 20)
+=======
+                          style: const TextStyle(color: Colors.white70)),
+                      const Icon(Icons.play_arrow, color: Colors.white)
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                     ],
                   )
                 ],
@@ -1119,6 +1383,7 @@ class _SmallSessionCard extends StatelessWidget {
     );
   }
 }
+<<<<<<< HEAD
 
 // Category chip widget
 class _CategoryChip extends StatelessWidget {
@@ -1168,3 +1433,5 @@ class _CategoryChip extends StatelessWidget {
     );
   }
 }
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9

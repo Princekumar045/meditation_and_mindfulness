@@ -1,8 +1,11 @@
 plugins {
     id "com.android.application"
+<<<<<<< HEAD
     // START: FlutterFire Configuration
     id 'com.google.gms.google-services'
     // END: FlutterFire Configuration
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     id "kotlin-android"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
@@ -10,17 +13,30 @@ plugins {
 
 android {
     namespace = "com.example.meditation_and_mindfulness"
+<<<<<<< HEAD
     compileSdk 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
+=======
+    compileSdk 35
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         coreLibraryDesugaringEnabled true
     }
 
     kotlinOptions {
+<<<<<<< HEAD
         jvmTarget = '1.8'
+=======
+        jvmTarget = '11'
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     }
 
     defaultConfig {
@@ -28,7 +44,11 @@ android {
         applicationId = "com.example.meditation_and_mindfulness"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
+<<<<<<< HEAD
         minSdkVersion = flutter.minSdkVersion
+=======
+        minSdk = 23
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -48,6 +68,7 @@ flutter {
 }
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+<<<<<<< HEAD
 }
 
 configurations.all {
@@ -56,3 +77,6 @@ configurations.all {
         force 'androidx.activity:activity-ktx:1.10.0'
     }
 }
+=======
+}
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9

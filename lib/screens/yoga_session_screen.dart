@@ -1,4 +1,5 @@
 import 'dart:async';
+<<<<<<< HEAD
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,15 @@ import '../services/offline_storage_service.dart';
 import '../theme.dart';
 import '../widgets/offline_banner.dart';
 import 'home_screen.dart';
+=======
+
+import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
+import 'home_screen.dart';
+import '../data/cat_cow_data.dart';
+import '../services/offline_storage_service.dart';
+import '../widgets/offline_banner.dart';
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
 class YogaSessionScreen extends StatefulWidget {
   final String title;
@@ -42,6 +52,7 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
     // Look for 'Cat-Cow' posture name in provided postures OR match title
     if (w.postures.isNotEmpty) {
       for (final p in w.postures) {
+<<<<<<< HEAD
         if (p is Map &&
             (p['name'] as String?)?.toLowerCase().contains('cat') == true) {
           return true;
@@ -50,6 +61,12 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
     }
     return w.title.toLowerCase().contains('cat') ||
         w.title.toLowerCase().contains('cow');
+=======
+        if (p is Map && (p['name'] as String?)?.toLowerCase().contains('cat') == true) return true;
+      }
+    }
+    return w.title.toLowerCase().contains('cat') || w.title.toLowerCase().contains('cow');
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   Future<void> _playCatCowAudio() async {
@@ -64,7 +81,11 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
 
       // NOTE: assets must be declared in pubspec; attempt to load from assets/audio/
       final playlist = <AudioSource>[];
+<<<<<<< HEAD
 
+=======
+      
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       // Only add audio files that exist and are valid
       if (intro != null) {
         try {
@@ -188,7 +209,11 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
 
   Future<void> _showComplete() async {
     if (!mounted) return;
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     // Save the completed yoga session to offline storage
     final totalSeconds = widget.minutes * 60;
     try {
@@ -197,12 +222,20 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
         durationSeconds: totalSeconds,
         timestamp: DateTime.now(),
       );
+<<<<<<< HEAD
       debugPrint(
           '✅ Yoga session saved: ${widget.title} - ${widget.minutes} minutes');
     } catch (e) {
       debugPrint('❌ Error saving yoga session: $e');
     }
 
+=======
+      debugPrint('✅ Yoga session saved: ${widget.title} - ${widget.minutes} minutes');
+    } catch (e) {
+      debugPrint('❌ Error saving yoga session: $e');
+    }
+    
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
@@ -213,8 +246,13 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
           children: [
             Text('Amazing! You completed ${widget.minutes} minutes of yoga.'),
             const SizedBox(height: 12),
+<<<<<<< HEAD
             const Text('💾 Session saved to your progress',
                 style: TextStyle(fontSize: 12, color: Colors.green)),
+=======
+            const Text('💾 Session saved to your progress', 
+              style: TextStyle(fontSize: 12, color: Colors.green)),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
           ],
         ),
         actions: [
@@ -233,7 +271,11 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         leading: IconButton(
+<<<<<<< HEAD
           icon: const Icon(Icons.arrow_back, color: Colors.white),
+=======
+          icon: const Icon(Icons.arrow_back),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
           onPressed: () async {
             final navigator = Navigator.of(context);
             final didPop = await navigator.maybePop();
@@ -245,7 +287,11 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
+<<<<<<< HEAD
         title: Text(widget.title, style: const TextStyle(color: Colors.white)),
+=======
+        title: Text(widget.title),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         centerTitle: true,
         actions: const [
           Padding(
@@ -259,7 +305,20 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
           const OfflineBanner(),
           Expanded(
             child: Container(
+<<<<<<< HEAD
               decoration: const BoxDecoration(gradient: yogaGradient),
+=======
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Theme.of(context).colorScheme.primary,
+                    Theme.of(context).colorScheme.secondary.withAlpha(15)
+                  ], 
+                  begin: Alignment.topCenter, 
+                  end: Alignment.bottomCenter
+                ),
+              ),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               child: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.all(18.0),
@@ -279,6 +338,7 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
                                 child: CircularProgressIndicator(
                                   value: _progress,
                                   strokeWidth: 12,
+<<<<<<< HEAD
                                   valueColor:
                                       const AlwaysStoppedAnimation<Color>(
                                           Colors.white),
@@ -286,10 +346,53 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
                                 ),
                               ),
                               _buildTimerCard(circleSize),
+=======
+                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  backgroundColor: Colors.white24,
+                                ),
+                              ),
+                              Container(
+                                width: circleSize * 0.72,
+                                height: circleSize * 0.72,
+                                decoration: BoxDecoration(
+                                    color: Theme.of(context).colorScheme.surface,
+                                    borderRadius: BorderRadius.circular(24),
+                                    boxShadow: [
+                                      BoxShadow(
+                                          color: Colors.black.withAlpha(31),
+                                          blurRadius: 12,
+                                          offset: const Offset(0, 8))
+                                    ]),
+                                child: Center(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      AnimatedSwitcher(
+                                        duration: const Duration(milliseconds: 300),
+                                        child: Text(_formatTime(_remainingSeconds),
+                                            key: ValueKey(_remainingSeconds),
+                                            style: const TextStyle(
+                                                fontSize: 32,
+                                                fontWeight: FontWeight.w900)),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text('${widget.minutes} min',
+                                          style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurface
+                                                  .withAlpha(230),
+                                              fontWeight: FontWeight.w600)),
+                                    ],
+                                  ),
+                                ),
+                              ),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                             ],
                           ),
                         ),
                       ),
+<<<<<<< HEAD
                       const SizedBox(height: 30),
                       _buildControlButtons(),
                       const SizedBox(height: 30),
@@ -309,6 +412,111 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
                               child: _buildSessionDetails(),
                             ),
                           ),
+=======
+                      const SizedBox(height: 20),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ElevatedButton.icon(
+                            onPressed: _isRunning ? _pauseTimer : _startTimer,
+                            icon: Icon(_isRunning ? Icons.pause : Icons.play_arrow),
+                            label: Text(_isRunning ? 'Pause' : 'Start'),
+                            style: ElevatedButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 20, vertical: 14),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12))),
+                          ),
+                          const SizedBox(width: 14),
+                          OutlinedButton.icon(
+                            onPressed: _resetTimer,
+                            icon: const Icon(Icons.replay),
+                            label: const Text('Reset'),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12)),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                              color:
+                                  Theme.of(context).colorScheme.surface.withAlpha(15),
+                              borderRadius: BorderRadius.circular(12)),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('What to focus on',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium
+                                      ?.copyWith(fontWeight: FontWeight.w700)),
+                              const SizedBox(height: 8),
+                              Text(
+                                  'Breathe smoothly. Move with awareness. Modify poses as needed.',
+                                  style: Theme.of(context).textTheme.bodyMedium),
+                              const SizedBox(height: 12),
+                              Text('Postures',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w700)),
+                              const SizedBox(height: 8),
+                              // Show a vertical list of postures (name + short desc)
+                              Expanded(
+                                child: widget.postures.isEmpty
+                                    ? Text('No postures provided for this session.',
+                                        style:
+                                            Theme.of(context).textTheme.bodySmall)
+                                    : ListView.separated(
+                                        itemCount: widget.postures.length,
+                                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                                        itemBuilder: (c, i) {
+                                          final p = widget.postures[i] as Map?;
+                                          final name = p != null && p['name'] != null
+                                              ? p['name'] as String
+                                              : 'Pose ${i + 1}';
+                                          final desc = p != null && p['desc'] != null
+                                              ? p['desc'] as String
+                                              : '';
+                                          return ListTile(
+                                            contentPadding: EdgeInsets.zero,
+                                            leading: CircleAvatar(
+                                              backgroundColor:
+                                                  Theme.of(context).colorScheme.primary.withAlpha(20),
+                                              child: const Icon(Icons.self_improvement),
+                                            ),
+                                            title: Text(name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                            subtitle: Text(desc),
+                                          );
+                                        },
+                                      ),
+                              ),
+                              const SizedBox(height: 8),
+                              // If this session is Cat-Cow, show a small player for the assembled audio
+                              if (_isCatCowSession(widget)) ...[
+                                const SizedBox(height: 6),
+                                Row(
+                                  children: [
+                                    ElevatedButton.icon(
+                                      onPressed: _playCatCowAudio,
+                                      icon: const Icon(Icons.play_arrow),
+                                      label: const Text('Play Cat-Cow audio'),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    if (_audioStatus != null) Text(_audioStatus!),
+                                  ],
+                                ),
+                              ],
+                            ],
+                          ),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                         ),
                       ),
                     ],
@@ -321,6 +529,7 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
       ),
     );
   }
+<<<<<<< HEAD
 
   Widget _buildTimerCard(double circleSize) {
     return ClipRRect(
@@ -489,4 +698,6 @@ class _YogaSessionScreenState extends State<YogaSessionScreen> {
       ],
     );
   }
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 }

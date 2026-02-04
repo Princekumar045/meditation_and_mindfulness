@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<<<<<<< HEAD
     <!-- Permissions for notifications -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
@@ -14,6 +15,12 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">
+=======
+    <application
+        android:label="meditation_and_mindfulness"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -41,6 +48,7 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+<<<<<<< HEAD
         
         <!-- Notification receiver for scheduled notifications -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
@@ -52,6 +60,8 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

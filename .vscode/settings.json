@@ -1,5 +1,9 @@
 {
     "java.compile.nullAnalysis.mode": "automatic",
     "java.configuration.updateBuildConfiguration": "automatic",
+<<<<<<< HEAD
     "cmake.sourceDirectory": "C:/Users/princ/OneDrive/Desktop/meditation_and_mindfulness/linux/flutter"
+=======
+    "cmake.sourceDirectory": "C:/Users/Ashish Kumar/Desktop/meditation_and_mindfulness/windows"
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 }

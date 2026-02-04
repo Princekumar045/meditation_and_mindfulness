@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../services/notification_service.dart';
+<<<<<<< HEAD
 import '../utils/time_formatter.dart';
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
 class NotificationSettingsScreen extends StatefulWidget {
   const NotificationSettingsScreen({super.key});
@@ -16,7 +19,10 @@ class _NotificationSettingsScreenState
   final Map<int, bool> _enabledReminders = {};
   final Map<int, TimeOfDay> _reminderTimes = {};
   bool _isLoading = true;
+<<<<<<< HEAD
   bool _notificationsEnabled = false;
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
   @override
   void initState() {
@@ -25,10 +31,13 @@ class _NotificationSettingsScreenState
   }
 
   Future<void> _loadSettings() async {
+<<<<<<< HEAD
     // Check if notifications are enabled
     _notificationsEnabled =
         await _notificationService.areNotificationsEnabled();
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     for (var preset in NotificationService.reminderPresets) {
       final id = preset['id'] as int;
       final enabled = await _notificationService.isReminderEnabled(id);
@@ -42,6 +51,7 @@ class _NotificationSettingsScreenState
   }
 
   Future<void> _toggleReminder(int id, bool enabled) async {
+<<<<<<< HEAD
     // Check if notifications are enabled first
     if (enabled && !_notificationsEnabled) {
       final granted = await _notificationService.requestPermissions();
@@ -65,6 +75,12 @@ class _NotificationSettingsScreenState
       final preset =
           NotificationService.reminderPresets.firstWhere((p) => p['id'] == id);
       final success = await _notificationService.scheduleDailyNotification(
+=======
+    if (enabled) {
+      final preset = NotificationService.reminderPresets
+          .firstWhere((p) => p['id'] == id);
+      await _notificationService.scheduleDailyNotification(
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         id: id,
         title: preset['title'] as String,
         body: preset['body'] as String,
@@ -72,6 +88,7 @@ class _NotificationSettingsScreenState
       );
 
       if (mounted) {
+<<<<<<< HEAD
         if (success) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -92,12 +109,21 @@ class _NotificationSettingsScreenState
             ),
           );
         }
+=======
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Reminder set for ${_formatTime(_reminderTimes[id]!)}'),
+            backgroundColor: Colors.green,
+          ),
+        );
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       }
     } else {
       await _notificationService.cancelNotification(id);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
+<<<<<<< HEAD
             content: Text('✓ Reminder cancelled'),
             backgroundColor: Colors.orange,
             duration: Duration(seconds: 2),
@@ -106,6 +132,16 @@ class _NotificationSettingsScreenState
         setState(() => _enabledReminders[id] = enabled);
       }
     }
+=======
+            content: Text('Reminder cancelled'),
+            backgroundColor: Colors.orange,
+          ),
+        );
+      }
+    }
+
+    setState(() => _enabledReminders[id] = enabled);
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   Future<void> _changeTime(int id) async {
@@ -118,8 +154,12 @@ class _NotificationSettingsScreenState
           data: Theme.of(context).copyWith(
             timePickerTheme: TimePickerThemeData(
               backgroundColor: Colors.white,
+<<<<<<< HEAD
               dialBackgroundColor:
                   Theme.of(context).colorScheme.primary.withAlpha(26),
+=======
+              dialBackgroundColor: Theme.of(context).colorScheme.primary.withAlpha(26),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             ),
           ),
           child: child!,
@@ -138,8 +178,20 @@ class _NotificationSettingsScreenState
     }
   }
 
+<<<<<<< HEAD
   Future<void> _testNotification() async {
     final success = await _notificationService.showNotification(
+=======
+  String _formatTime(TimeOfDay time) {
+    final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
+    final minute = time.minute.toString().padLeft(2, '0');
+    final period = time.hour >= 12 ? 'PM' : 'AM';
+    return '$hour:$minute $period';
+  }
+
+  Future<void> _testNotification() async {
+    await _notificationService.showNotification(
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       id: 999,
       title: '🧘 Test Notification',
       body: 'Notifications are working! You\'re all set.',
@@ -147,6 +199,7 @@ class _NotificationSettingsScreenState
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
+<<<<<<< HEAD
         SnackBar(
           content: Text(success
               ? '✓ Test notification sent!'
@@ -170,6 +223,11 @@ class _NotificationSettingsScreenState
               : 'Notification permissions denied. Please enable in settings.'),
           backgroundColor: granted ? Colors.green : Colors.orange,
           duration: const Duration(seconds: 3),
+=======
+        const SnackBar(
+          content: Text('Test notification sent!'),
+          duration: Duration(seconds: 2),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         ),
       );
     }
@@ -204,8 +262,13 @@ class _NotificationSettingsScreenState
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
+<<<<<<< HEAD
                     theme.colorScheme.primary.withAlpha(235),
                     theme.colorScheme.secondary.withAlpha(15)
+=======
+                    theme.colorScheme.primary.withAlpha(26),
+                    theme.colorScheme.surface,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -214,6 +277,7 @@ class _NotificationSettingsScreenState
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+<<<<<<< HEAD
                   // Notification status banner
                   if (!_notificationsEnabled)
                     Card(
@@ -263,6 +327,8 @@ class _NotificationSettingsScreenState
                         ),
                       ),
                     ),
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                   Card(
                     elevation: 2,
                     child: Padding(
@@ -273,14 +339,21 @@ class _NotificationSettingsScreenState
                           Row(
                             children: [
                               Icon(Icons.info_outline,
+<<<<<<< HEAD
                                   color: theme.colorScheme.primary, size: 28),
+=======
+                                  color: theme.colorScheme.primary),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
                                   'Daily Reminders',
                                   style: theme.textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.bold,
+<<<<<<< HEAD
                                     color: Colors.black87,
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                   ),
                                 ),
                               ),
@@ -290,8 +363,12 @@ class _NotificationSettingsScreenState
                           Text(
                             'Set up daily reminders to build a consistent meditation habit.',
                             style: theme.textTheme.bodyMedium?.copyWith(
+<<<<<<< HEAD
                               color: Colors.grey[700],
                               fontWeight: FontWeight.w500,
+=======
+                              color: Colors.grey[600],
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                             ),
                           ),
                         ],
@@ -333,7 +410,11 @@ class _NotificationSettingsScreenState
                                     size: 16, color: theme.colorScheme.primary),
                                 const SizedBox(width: 4),
                                 Text(
+<<<<<<< HEAD
                                   TimeFormatter.format12Hour(time),
+=======
+                                  _formatTime(time),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                                   style: TextStyle(
                                     color: theme.colorScheme.primary,
                                     fontWeight: FontWeight.w600,

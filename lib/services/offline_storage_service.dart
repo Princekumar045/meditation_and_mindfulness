@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import 'package:flutter/foundation.dart';
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 import 'package:hive_flutter/hive_flutter.dart';
 
 /// Service for storing meditation and yoga session data offline
@@ -73,6 +76,7 @@ class OfflineStorageService {
   /// Get total meditation minutes
   static Future<int> getTotalMeditationMinutes() async {
     final sessions = await getMeditationSessions();
+<<<<<<< HEAD
     debugPrint('📊 Total sessions found: ${sessions.length}');
     
     int total = 0;
@@ -84,6 +88,10 @@ class OfflineStorageService {
     
     debugPrint('📊 Total meditation minutes: $total');
     return total;
+=======
+    return sessions.fold<int>(
+        0, (sum, session) => sum + (session['duration'] as int? ?? 0));
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   /// Get meditation streak (consecutive days)
@@ -173,18 +181,26 @@ class OfflineStorageService {
   // ========== Journal Entries ==========
 
   /// Save a journal entry
+<<<<<<< HEAD
   static Future<int> saveJournalEntry({
     required String content,
     required DateTime timestamp,
     String? mood,
     List<String>? tags,
     bool? isGratitude,
+=======
+  static Future<void> saveJournalEntry({
+    required String content,
+    required DateTime timestamp,
+    String? mood,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }) async {
     final box = Hive.box(_journalBoxName);
     final entryData = {
       'content': content,
       'timestamp': timestamp.toIso8601String(),
       'mood': mood,
+<<<<<<< HEAD
       'tags': tags ?? [],
       'isGratitude': isGratitude ?? false,
     };
@@ -209,6 +225,10 @@ class OfflineStorageService {
       'isGratitude': isGratitude ?? false,
     };
     await box.putAt(index, entryData);
+=======
+    };
+    await box.add(entryData);
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   /// Get all journal entries
@@ -233,6 +253,7 @@ class OfflineStorageService {
     return entries;
   }
 
+<<<<<<< HEAD
   /// Get journal entries with their Hive indices
   static Future<List<Map<String, dynamic>>> getJournalEntriesWithIndex() async {
     final box = Hive.box(_journalBoxName);
@@ -257,6 +278,8 @@ class OfflineStorageService {
     return entries;
   }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   /// Delete a journal entry by index
   static Future<void> deleteJournalEntry(int index) async {
     final box = Hive.box(_journalBoxName);

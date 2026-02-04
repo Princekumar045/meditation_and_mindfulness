@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'package:meditation_and_mindfulness/services/auth_service.dart';
 import 'package:provider/provider.dart';
+=======
+import 'package:provider/provider.dart';
+import '../services/auth_service.dart';
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -28,6 +33,10 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
+<<<<<<< HEAD
+=======
+  /// Validate email format
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'Email is required';
@@ -39,10 +48,15 @@ class _SignupScreenState extends State<SignupScreen> {
     return null;
   }
 
+<<<<<<< HEAD
+=======
+  /// Validate password strength
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
       return 'Password is required';
     }
+<<<<<<< HEAD
     if (value.length < 6) {
       return 'Password must be at least 6 characters';
     }
@@ -57,10 +71,27 @@ class _SignupScreenState extends State<SignupScreen> {
     
     if (complexityScore < 2) {
       return 'Password should contain letters and numbers';
+=======
+    if (value.length < 8) {
+      return 'Password must be at least 8 characters';
+    }
+    if (!value.contains(RegExp(r'[A-Z]'))) {
+      return 'Password must contain at least one uppercase letter';
+    }
+    if (!value.contains(RegExp(r'[0-9]'))) {
+      return 'Password must contain at least one number';
+    }
+    if (!value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
+      return 'Password must contain at least one special character';
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     }
     return null;
   }
 
+<<<<<<< HEAD
+=======
+  /// Validate password confirmation
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   String? _validateConfirmPassword(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please confirm your password';
@@ -71,6 +102,7 @@ class _SignupScreenState extends State<SignupScreen> {
     return null;
   }
 
+<<<<<<< HEAD
   Future<void> _signUpWithGoogle() async {
     setState(() => _isLoading = true);
 
@@ -96,6 +128,8 @@ class _SignupScreenState extends State<SignupScreen> {
     }
   }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   Future<void> _createAccount() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
@@ -115,7 +149,27 @@ class _SignupScreenState extends State<SignupScreen> {
 
       if (!mounted) return;
 
+<<<<<<< HEAD
       if (!success) {
+=======
+      if (success) {
+        // Show success message
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('✅ Account created successfully!'),
+            backgroundColor: Colors.green,
+            behavior: SnackBarBehavior.floating,
+            duration: Duration(seconds: 2),
+          ),
+        );
+
+        // Navigate to home after a short delay
+        await Future.delayed(const Duration(milliseconds: 500));
+        if (mounted) {
+          Navigator.pushReplacementNamed(context, '/home');
+        }
+      } else {
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         _showErrorSnackBar('Account creation failed. Please try again.');
       }
     } catch (e) {
@@ -159,6 +213,10 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+<<<<<<< HEAD
+=======
+              // Header
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               Icon(
                 Icons.person_add,
                 size: 64,
@@ -181,6 +239,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
               const SizedBox(height: 32),
+<<<<<<< HEAD
               // Google Sign Up Button
               _buildGoogleButton(),
               const SizedBox(height: 16),
@@ -195,6 +254,10 @@ class _SignupScreenState extends State<SignupScreen> {
                 ],
               ),
               const SizedBox(height: 16),
+=======
+
+              // Name field
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(
@@ -218,6 +281,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 enabled: !_isLoading,
               ),
               const SizedBox(height: 16),
+<<<<<<< HEAD
+=======
+
+              // Email field
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               TextFormField(
                 controller: _emailController,
                 decoration: InputDecoration(
@@ -234,6 +302,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 enabled: !_isLoading,
               ),
               const SizedBox(height: 16),
+<<<<<<< HEAD
+=======
+
+              // Password field
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               TextFormField(
                 controller: _passwordController,
                 decoration: InputDecoration(
@@ -250,7 +323,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   filled: true,
                   fillColor: Colors.grey[50],
+<<<<<<< HEAD
                   helperText: 'Min 6 characters with letters and numbers',
+=======
+                  helperText: 'Min 8 chars, 1 uppercase, 1 number, 1 special char',
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                   helperMaxLines: 2,
                 ),
                 obscureText: _obscurePassword,
@@ -258,6 +335,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 enabled: !_isLoading,
               ),
               const SizedBox(height: 16),
+<<<<<<< HEAD
+=======
+
+              // Confirm password field
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               TextFormField(
                 controller: _confirmPasswordController,
                 decoration: InputDecoration(
@@ -280,6 +362,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 enabled: !_isLoading,
               ),
               const SizedBox(height: 24),
+<<<<<<< HEAD
+=======
+
+              // Create account button
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               ElevatedButton(
                 onPressed: _isLoading ? null : _createAccount,
                 style: ElevatedButton.styleFrom(
@@ -307,6 +394,11 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
               ),
               const SizedBox(height: 16),
+<<<<<<< HEAD
+=======
+
+              // Already have account
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -323,6 +415,7 @@ class _SignupScreenState extends State<SignupScreen> {
       ),
     );
   }
+<<<<<<< HEAD
 
   Widget _buildGoogleButton() {
     return InkWell(
@@ -383,4 +476,6 @@ class _SignupScreenState extends State<SignupScreen> {
       ),
     );
   }
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 }

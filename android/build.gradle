@@ -3,10 +3,13 @@ allprojects {
         google()
         mavenCentral()
     }
+<<<<<<< HEAD
     
     tasks.withType(JavaCompile) {
         options.compilerArgs << "-Xlint:-options"
     }
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 }
 
 

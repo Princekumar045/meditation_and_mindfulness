@@ -8,6 +8,7 @@ class JournalScreen extends StatefulWidget {
   State<JournalScreen> createState() => _JournalScreenState();
 }
 
+<<<<<<< HEAD
 class _JournalScreenState extends State<JournalScreen> with SingleTickerProviderStateMixin {
   List<Map<String, dynamic>> _allEntries = [];
   List<Map<String, dynamic>> _filteredEntries = [];
@@ -34,10 +35,16 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
+=======
+class _JournalScreenState extends State<JournalScreen> {
+  List<Map<String, dynamic>> _entries = [];
+  bool _isLoading = true;
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
   @override
   void initState() {
     super.initState();
+<<<<<<< HEAD
     _tabController = TabController(length: 2, vsync: this);
     _loadEntries();
   }
@@ -56,6 +63,18 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
         setState(() {
           _allEntries = entries;
           _applyFilters();
+=======
+    _loadEntries();
+  }
+
+  Future<void> _loadEntries() async {
+    setState(() => _isLoading = true);
+    try {
+      final entries = await OfflineStorageService.getJournalEntries();
+      if (mounted) {
+        setState(() {
+          _entries = entries;
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
           _isLoading = false;
         });
       }
@@ -67,6 +86,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     }
   }
 
+<<<<<<< HEAD
   void _applyFilters() {
     _filteredEntries = _allEntries.where((entry) {
       // Search filter
@@ -112,22 +132,34 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     String selectedMood = existingEntry?['mood'] as String? ?? 'Calm';
     bool isGratitude = existingEntry?['isGratitude'] as bool? ?? false;
     String? selectedPrompt;
+=======
+  Future<void> _addEntry() async {
+    final contentController = TextEditingController();
+    String selectedMood = 'Calm';
+    final moods = ['Happy', 'Calm', 'Grateful', 'Anxious', 'Sad', 'Neutral'];
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
     final result = await showDialog<Map<String, dynamic>?>(
       context: context,
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setDialogState) {
+<<<<<<< HEAD
             return Focus(
               skipTraversal: true,
               canRequestFocus: false,
               child: AlertDialog(
               title: Text(existingEntry == null ? 'New Journal Entry' : 'Edit Journal Entry'),
+=======
+            return AlertDialog(
+              title: const Text('New Journal Entry'),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+<<<<<<< HEAD
                     // Gratitude toggle
                     CheckboxListTile(
                       title: const Text('🙏 Gratitude Entry'),
@@ -193,10 +225,15 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                     // Mood selector
                     const Text('How are you feeling?',
                         style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black87)),
+=======
+                    const Text('How are you feeling?', 
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
+<<<<<<< HEAD
                       children: _moods.map((mood) {
                         final isSelected = mood == selectedMood;
                         return ChoiceChip(
@@ -208,6 +245,12 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                               Text(mood),
                             ],
                           ),
+=======
+                      children: moods.map((mood) {
+                        final isSelected = mood == selectedMood;
+                        return ChoiceChip(
+                          label: Text(mood),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                           selected: isSelected,
                           onSelected: (selected) {
                             if (selected) {
@@ -220,6 +263,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                       }).toList(),
                     ),
                     const SizedBox(height: 16),
+<<<<<<< HEAD
                     
                     // Content field
                     const Text('What\'s on your mind?',
@@ -242,6 +286,18 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                         fillColor: Colors.white,
                       ),
                       autofocus: true,
+=======
+                    const Text('What\'s on your mind?', 
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: contentController,
+                      maxLines: 5,
+                      decoration: const InputDecoration(
+                        hintText: 'Write your thoughts here...',
+                        border: OutlineInputBorder(),
+                      ),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                     ),
                   ],
                 ),
@@ -257,7 +313,10 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                       Navigator.pop(context, {
                         'content': contentController.text.trim(),
                         'mood': selectedMood,
+<<<<<<< HEAD
                         'isGratitude': isGratitude,
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                       });
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -265,16 +324,23 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
                       );
                     }
                   },
+<<<<<<< HEAD
                   child: Text(existingEntry == null ? 'Save' : 'Update'),
                 ),
               ],
             ),
+=======
+                  child: const Text('Save'),
+                ),
+              ],
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             );
           },
         );
       },
     );
 
+<<<<<<< HEAD
     // Dispose controller after dialog animation completes
     // Use a small delay to ensure dialog is fully closed and no longer using the controller
     Future.delayed(const Duration(milliseconds: 100), () {
@@ -320,6 +386,25 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
           }
         }
         _loadEntries();
+=======
+    if (result != null) {
+      try {
+        await OfflineStorageService.saveJournalEntry(
+          content: result['content'] as String,
+          timestamp: DateTime.now(),
+          mood: result['mood'] as String,
+        );
+        debugPrint('✅ Journal entry saved');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('💾 Journal entry saved!'),
+              backgroundColor: Colors.green,
+            ),
+          );
+          _loadEntries();
+        }
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       } catch (e) {
         debugPrint('❌ Error saving journal entry: $e');
         if (mounted) {
@@ -332,6 +417,11 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
         }
       }
     }
+<<<<<<< HEAD
+=======
+
+    contentController.dispose();
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   }
 
   String _formatDate(String isoString) {
@@ -342,7 +432,11 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     if (difference.inDays == 0) {
       return 'Today at ${date.hour}:${date.minute.toString().padLeft(2, '0')}';
     } else if (difference.inDays == 1) {
+<<<<<<< HEAD
       return 'Yesterday at ${date.hour}:${date.minute.toString().padLeft(2, '0')}';
+=======
+      return 'Yesterday';
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     } else if (difference.inDays < 7) {
       return '${difference.inDays} days ago';
     } else {
@@ -352,6 +446,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
 
   String _getMoodEmoji(String? mood) {
     switch (mood?.toLowerCase()) {
+<<<<<<< HEAD
       case 'happy':
         return '😊';
       case 'calm':
@@ -390,11 +485,53 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
             ),
           ],
         ),
+=======
+      case 'happy': return '😊';
+      case 'calm': return '😌';
+      case 'grateful': return '🙏';
+      case 'anxious': return '😰';
+      case 'sad': return '😢';
+      default: return '😐';
+    }
+  }
+
+  Color _getMoodColor(String? mood) {
+    switch (mood?.toLowerCase()) {
+      case 'happy': return Colors.amber;
+      case 'calm': return Colors.blue;
+      case 'grateful': return Colors.purple;
+      case 'anxious': return Colors.orange;
+      case 'sad': return Colors.indigo;
+      default: return Colors.grey;
+    }
+  }
+
+  Future<void> _deleteEntry(int index) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete Entry'),
+        content: const Text('Are you sure you want to delete this journal entry?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+            ),
+            child: const Text('Delete'),
+          ),
+        ],
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       ),
     );
 
     if (confirmed == true) {
       try {
+<<<<<<< HEAD
         await OfflineStorageService.deleteJournalEntry(hiveIndex);
         debugPrint('✅ Journal entry deleted');
         if (mounted) {
@@ -405,6 +542,22 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
             ),
           );
           _loadEntries();
+=======
+        // Get the actual entry from sorted list to find its real index in Hive
+        final box = await OfflineStorageService.getJournalEntries();
+        if (index < box.length) {
+          await OfflineStorageService.deleteJournalEntry(index);
+          debugPrint('✅ Journal entry deleted');
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('🗑️ Entry deleted'),
+                backgroundColor: Colors.orange,
+              ),
+            );
+            _loadEntries();
+          }
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         }
       } catch (e) {
         debugPrint('❌ Error deleting journal entry: $e');
@@ -420,6 +573,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
     }
   }
 
+<<<<<<< HEAD
   void _showFilterDialog() {
     showDialog(
       context: context,
@@ -720,6 +874,12 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
 
     return Scaffold(
       backgroundColor: Colors.grey[50],
+=======
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -729,6 +889,7 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
         title: const Text('Mind Journal'),
         elevation: 0,
         centerTitle: true,
+<<<<<<< HEAD
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
@@ -751,10 +912,17 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
           IconButton(
             icon: const Icon(Icons.add_circle_outline),
             onPressed: () => _addOrEditEntry(),
+=======
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add_circle_outline),
+            onPressed: _addEntry,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             tooltip: 'New Entry',
           ),
         ],
       ),
+<<<<<<< HEAD
       body: Column(
         children: [
           // Search bar
@@ -927,6 +1095,184 @@ class _JournalScreenState extends State<JournalScreen> with SingleTickerProvider
               onPressed: () => _addOrEditEntry(),
               icon: const Icon(Icons.add),
               label: const Text('New Entry'),
+=======
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : _entries.isEmpty
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.book, size: 96, color: Colors.deepPurple),
+                      const SizedBox(height: 16),
+                      const Text('Your Journal',
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      const Text('No entries yet. Start journaling!',
+                          style: TextStyle(color: Colors.grey)),
+                      const SizedBox(height: 16),
+                      ElevatedButton.icon(
+                        onPressed: _addEntry,
+                        icon: const Icon(Icons.add),
+                        label: const Text('Add Entry'),
+                      ),
+                    ],
+                  ),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: _entries.length,
+                  itemBuilder: (context, index) {
+                    final entry = _entries[index];
+                    final mood = entry['mood'] as String?;
+                    final content = entry['content'] as String;
+                    final timestamp = entry['timestamp'] as String;
+
+                    return Dismissible(
+                      key: Key('journal_${timestamp}_$index'),
+                      background: Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.only(right: 20),
+                        child: const Icon(
+                          Icons.delete,
+                          color: Colors.white,
+                          size: 32,
+                        ),
+                      ),
+                      direction: DismissDirection.endToStart,
+                      confirmDismiss: (direction) async {
+                        return await showDialog<bool>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('Delete Entry'),
+                            content: const Text('Are you sure you want to delete this journal entry?'),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, false),
+                                child: const Text('Cancel'),
+                              ),
+                              ElevatedButton(
+                                onPressed: () => Navigator.pop(context, true),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.red,
+                                ),
+                                child: const Text('Delete'),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                      onDismissed: (direction) async {
+                        try {
+                          await OfflineStorageService.deleteJournalEntry(index);
+                          debugPrint('✅ Journal entry deleted');
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('🗑️ Entry deleted'),
+                                backgroundColor: Colors.orange,
+                              ),
+                            );
+                            _loadEntries();
+                          }
+                        } catch (e) {
+                          debugPrint('❌ Error deleting journal entry: $e');
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('Failed to delete: $e'),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                            _loadEntries();
+                          }
+                        }
+                      },
+                      child: Card(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        elevation: 2,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onLongPress: () => _deleteEntry(index),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        _getMoodEmoji(mood),
+                                        style: const TextStyle(fontSize: 24),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            mood ?? 'No mood',
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            _formatDate(timestamp),
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.grey[600],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Icon(
+                                      Icons.more_vert,
+                                      color: Colors.grey[400],
+                                      size: 20,
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  content,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    height: 1.5,
+                                  ),
+                                  maxLines: 10,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+      floatingActionButton: _entries.isNotEmpty
+          ? FloatingActionButton(
+              onPressed: _addEntry,
+              child: const Icon(Icons.add),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             )
           : null,
     );

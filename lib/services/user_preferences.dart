@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -50,26 +51,66 @@ class UserPreferences extends ChangeNotifier {
   Future<void> setUserName(String name) async {
     _userName = name;
     notifyListeners();
+=======
+import 'package:shared_preferences/shared_preferences.dart';
+
+class UserPreferences {
+  static const String _keyUserName = 'user_name';
+  static const String _keyUserEmail = 'user_email';
+  static const String _keyOnboardingComplete = 'onboarding_complete';
+
+  // Get user name
+  static Future<String> getUserName() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyUserName) ?? 'User';
+  }
+
+  // Set user name
+  static Future<void> setUserName(String name) async {
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyUserName, name);
   }
 
+<<<<<<< HEAD
   /// Set user email
   Future<void> setUserEmail(String email) async {
     _userEmail = email;
     notifyListeners();
+=======
+  // Get user email
+  static Future<String> getUserEmail() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyUserEmail) ?? '';
+  }
+
+  // Set user email
+  static Future<void> setUserEmail(String email) async {
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyUserEmail, email);
   }
 
+<<<<<<< HEAD
   /// Mark onboarding as complete
   Future<void> setOnboardingComplete(bool complete) async {
     _onboardingComplete = complete;
     notifyListeners();
+=======
+  // Check if onboarding is complete
+  static Future<bool> isOnboardingComplete() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_keyOnboardingComplete) ?? false;
+  }
+
+  // Mark onboarding as complete
+  static Future<void> setOnboardingComplete(bool complete) async {
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyOnboardingComplete, complete);
   }
 
+<<<<<<< HEAD
   /// Set theme mode (light, dark, system)
   Future<void> setThemeMode(String mode) async {
     _themeMode = mode;
@@ -113,4 +154,11 @@ class UserPreferences extends ChangeNotifier {
   static Future<String> getUserEmail() => Future.value(instance._userEmail);
   static Future<bool> getIsOnboardingComplete() =>
       Future.value(instance._onboardingComplete);
+=======
+  // Clear all preferences (for logout)
+  static Future<void> clearAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+  }
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 }

@@ -6,9 +6,12 @@ list(APPEND FLUTTER_PLUGIN_LIST
   file_selector_windows
   firebase_auth
   firebase_core
+<<<<<<< HEAD
   flutter_inappwebview_windows
   share_plus
   url_launcher_windows
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

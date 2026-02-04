@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 import '../services/offline_storage_service.dart';
 
 class StatsScreen extends StatefulWidget {
@@ -10,8 +13,12 @@ class StatsScreen extends StatefulWidget {
   State<StatsScreen> createState() => _StatsScreenState();
 }
 
+<<<<<<< HEAD
 class _StatsScreenState extends State<StatsScreen>
     with SingleTickerProviderStateMixin {
+=======
+class _StatsScreenState extends State<StatsScreen> {
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   bool _isLoading = true;
   int _totalMinutes = 0;
   int _currentStreak = 0;
@@ -19,6 +26,7 @@ class _StatsScreenState extends State<StatsScreen>
   int _yogaSessions = 0;
   int _journalEntries = 0;
 
+<<<<<<< HEAD
   // For charts
   // List<Map<String, dynamic>> _recentSessions = [];
   Map<String, int> _weeklyMinutes = {};
@@ -38,11 +46,20 @@ class _StatsScreenState extends State<StatsScreen>
     super.dispose();
   }
 
+=======
+  @override
+  void initState() {
+    super.initState();
+    _loadStatistics();
+  }
+
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   Future<void> _loadStatistics() async {
     setState(() => _isLoading = true);
     try {
       final minutes = await OfflineStorageService.getTotalMeditationMinutes();
       final streak = await OfflineStorageService.getMeditationStreak();
+<<<<<<< HEAD
       final meditationSessions =
           await OfflineStorageService.getMeditationSessions();
       final yogaSessions = await OfflineStorageService.getYogaSessions();
@@ -51,6 +68,12 @@ class _StatsScreenState extends State<StatsScreen>
       // Calculate weekly minutes for chart
       final weeklyData = _calculateWeeklyMinutes(meditationSessions);
 
+=======
+      final meditationSessions = await OfflineStorageService.getMeditationSessions();
+      final yogaSessions = await OfflineStorageService.getYogaSessions();
+      final journalEntries = await OfflineStorageService.getJournalEntries();
+
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       if (mounted) {
         setState(() {
           _totalMinutes = minutes;
@@ -58,8 +81,11 @@ class _StatsScreenState extends State<StatsScreen>
           _totalSessions = meditationSessions.length;
           _yogaSessions = yogaSessions.length;
           _journalEntries = journalEntries.length;
+<<<<<<< HEAD
           // _recentSessions = meditationSessions;
           _weeklyMinutes = weeklyData;
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
           _isLoading = false;
         });
       }
@@ -71,6 +97,7 @@ class _StatsScreenState extends State<StatsScreen>
     }
   }
 
+<<<<<<< HEAD
   Map<String, int> _calculateWeeklyMinutes(
       List<Map<String, dynamic>> sessions) {
     final Map<String, int> weeklyData = {};
@@ -103,11 +130,14 @@ class _StatsScreenState extends State<StatsScreen>
     return weeklyData;
   }
 
+=======
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
+<<<<<<< HEAD
       extendBodyBehindAppBar: false,
       appBar: AppBar(
         title: const Text('Progress Dashboard'),
@@ -709,6 +739,202 @@ class _InsightRow extends StatelessWidget {
           ),
         ),
       ],
+=======
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: const Text('Your Statistics'),
+        elevation: 0,
+        centerTitle: true,
+      ),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : RefreshIndicator(
+              onRefresh: _loadStatistics,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: EdgeInsets.fromLTRB(
+                  16.0,
+                  16.0,
+                  16.0,
+                  16.0 + MediaQuery.of(context).padding.bottom,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Summary Card
+                    Card(
+                      elevation: 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              theme.colorScheme.primary,
+                              theme.colorScheme.primary.withOpacity(0.7),
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          children: [
+                            const Icon(
+                              Icons.emoji_events,
+                              size: 48,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Keep Going!',
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'You\'re building great habits',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: Colors.white.withOpacity(0.9),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Statistics Grid
+                    Text(
+                      'Overview',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    GridView.count(
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                      childAspectRatio: 1.2,
+                      children: [
+                        _StatCard(
+                          icon: Icons.timer,
+                          value: '$_totalMinutes',
+                          label: 'Total Minutes',
+                          color: Colors.blue,
+                        ),
+                        _StatCard(
+                          icon: Icons.local_fire_department,
+                          value: '$_currentStreak',
+                          label: 'Day Streak',
+                          color: Colors.orange,
+                        ),
+                        _StatCard(
+                          icon: Icons.self_improvement,
+                          value: '$_totalSessions',
+                          label: 'Meditations',
+                          color: Colors.purple,
+                        ),
+                        _StatCard(
+                          icon: Icons.fitness_center,
+                          value: '$_yogaSessions',
+                          label: 'Yoga Sessions',
+                          color: Colors.green,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Activity Breakdown
+                    Text(
+                      'Activity Breakdown',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    _ActivityCard(
+                      icon: Icons.self_improvement,
+                      title: 'Meditation',
+                      value: '$_totalSessions sessions',
+                      subtitle: '$_totalMinutes minutes',
+                      color: Colors.purple,
+                    ),
+                    const SizedBox(height: 12),
+                    _ActivityCard(
+                      icon: Icons.fitness_center,
+                      title: 'Yoga',
+                      value: '$_yogaSessions sessions',
+                      subtitle: 'Build strength & flexibility',
+                      color: Colors.green,
+                    ),
+                    const SizedBox(height: 12),
+                    _ActivityCard(
+                      icon: Icons.book,
+                      title: 'Journal',
+                      value: '$_journalEntries entries',
+                      subtitle: 'Track your thoughts',
+                      color: Colors.deepPurple,
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Achievements Section
+                    Text(
+                      'Achievements',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Card(
+                      elevation: 2,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          children: [
+                            _AchievementBadge(
+                              icon: Icons.star,
+                              title: 'First Step',
+                              description: 'Completed your first session',
+                              achieved: _totalSessions > 0,
+                            ),
+                            const Divider(height: 24),
+                            _AchievementBadge(
+                              icon: Icons.local_fire_department,
+                              title: 'Week Warrior',
+                              description: 'Maintained a 7-day streak',
+                              achieved: _currentStreak >= 7,
+                            ),
+                            const Divider(height: 24),
+                            _AchievementBadge(
+                              icon: Icons.emoji_events,
+                              title: 'Mindful Master',
+                              description: 'Completed 50+ sessions',
+                              achieved: _totalSessions >= 50,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              ),
+            ),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     );
   }
 }
@@ -735,7 +961,11 @@ class _StatCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: Padding(
+<<<<<<< HEAD
         padding: const EdgeInsets.all(16),
+=======
+        padding: const EdgeInsets.all(12),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -745,6 +975,7 @@ class _StatCard extends StatelessWidget {
                 color: color.withOpacity(0.15),
                 shape: BoxShape.circle,
               ),
+<<<<<<< HEAD
               child: Icon(icon, color: color, size: 28),
             ),
             const SizedBox(height: 12),
@@ -771,6 +1002,31 @@ class _StatCard extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
+=======
+              child: Icon(icon, color: color, size: 26),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey[700],
+                fontWeight: FontWeight.w500,
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
             ),
           ],
         ),
@@ -802,8 +1058,12 @@ class _ActivityCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListTile(
+<<<<<<< HEAD
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+=======
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
         leading: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
@@ -859,6 +1119,7 @@ class _AchievementBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     return Row(
       children: [
         Container(
@@ -915,6 +1176,62 @@ class _AchievementBadge extends StatelessWidget {
           ),
         ),
       ],
+=======
+    return Opacity(
+      opacity: achieved ? 1.0 : 0.4,
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: achieved ? Colors.amber.withOpacity(0.2) : Colors.grey.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              icon,
+              color: achieved ? Colors.amber : Colors.grey,
+              size: 32,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (achieved) ...[
+                      const SizedBox(width: 8),
+                      const Icon(Icons.check_circle, color: Colors.green, size: 20),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  description,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     );
   }
 }

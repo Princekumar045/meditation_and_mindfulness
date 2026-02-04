@@ -25,6 +25,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
 
   Future<void> _loginWithGoogle() async {
     setState(() => _isLoading = true);
+<<<<<<< HEAD
 
     try {
       final authService = Provider.of<AuthService>(context, listen: false);
@@ -32,6 +33,15 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
 
       if (!mounted) return;
 
+=======
+    
+    try {
+      final authService = Provider.of<AuthService>(context, listen: false);
+      final success = await authService.loginWithGoogle();
+      
+      if (!mounted) return;
+      
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       if (success) {
         Navigator.pushReplacementNamed(context, '/home');
       } else {
@@ -46,21 +56,37 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
 
   Future<void> _loginWithEmail() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+<<<<<<< HEAD
 
     setState(() => _isLoading = true);
 
+=======
+    
+    setState(() => _isLoading = true);
+    
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
     try {
       final authService = Provider.of<AuthService>(context, listen: false);
       final email = _emailController.text.trim();
       final password = _passwordController.text;
+<<<<<<< HEAD
 
+=======
+      
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       final success = await authService.loginWithEmail(
         email: email,
         password: password,
       );
+<<<<<<< HEAD
 
       if (!mounted) return;
 
+=======
+      
+      if (!mounted) return;
+      
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
       if (success) {
         Navigator.pushReplacementNamed(context, '/home');
       } else {
@@ -122,6 +148,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                       CircleAvatar(
                         radius: 36,
                         backgroundColor: theme.colorScheme.primary,
+<<<<<<< HEAD
                         child: const Icon(Icons.spa, size: 36, color: Colors.white),
                       ),
                       const SizedBox(height: 12),
@@ -141,12 +168,22 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                         ),
                       ),
                       const SizedBox(height: 24),
+=======
+                        child: const Icon(Icons.self_improvement, size: 36, color: Colors.white),
+                      ),
+                      const SizedBox(height: 12),
+                      Text('Welcome to MindEase', textAlign: TextAlign.center, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      Text('Personalized meditation & yoga to build a calm habit', textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.black54)),
+                      const SizedBox(height: 20),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
 
                       // Social buttons
                       _buildGoogleButton(),
                       const SizedBox(height: 12),
 
                       // OR divider
+<<<<<<< HEAD
                       Row(
                         children: const [
                           Expanded(child: Divider()),
@@ -157,17 +194,25 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           Expanded(child: Divider()),
                         ],
                       ),
+=======
+                      Row(children: const [Expanded(child: Divider()), Padding(padding: EdgeInsets.symmetric(horizontal: 8.0), child: Text('or')), Expanded(child: Divider())]),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                       const SizedBox(height: 12),
 
                       // Toggle email form
                       OutlinedButton(
                         onPressed: () => setState(() => _showEmailForm = !_showEmailForm),
+<<<<<<< HEAD
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14.0),
                         ),
                         child: Text(
                           _showEmailForm ? 'Hide email form' : 'Continue with Email',
                         ),
+=======
+                        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14.0)),
+                        child: Text(_showEmailForm ? 'Hide email form' : 'Continue with Email'),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                       ),
                       const SizedBox(height: 12),
 
@@ -181,6 +226,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                             children: [
                               TextFormField(
                                 controller: _emailController,
+<<<<<<< HEAD
                                 decoration: InputDecoration(
                                   labelText: 'Email',
                                   prefixIcon: const Icon(Icons.email),
@@ -195,10 +241,16 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                     ? 'Enter a valid email'
                                     : null,
                                 enabled: !_isLoading,
+=======
+                                decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email)),
+                                keyboardType: TextInputType.emailAddress,
+                                validator: (v) => (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
                                 controller: _passwordController,
+<<<<<<< HEAD
                                 decoration: InputDecoration(
                                   labelText: 'Password',
                                   prefixIcon: const Icon(Icons.lock),
@@ -213,6 +265,11 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                     ? 'Minimum 6 characters'
                                     : null,
                                 enabled: !_isLoading,
+=======
+                                decoration: const InputDecoration(labelText: 'Password', prefixIcon: Icon(Icons.lock)),
+                                obscureText: true,
+                                validator: (v) => (v == null || v.length < 6) ? 'Minimum 6 characters' : null,
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                               ),
                               const SizedBox(height: 16),
                               _buildGradientButton(
@@ -225,6 +282,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                       ),
 
                       const SizedBox(height: 8),
+<<<<<<< HEAD
                       TextButton(
                         onPressed: () => Navigator.pushNamed(context, '/signup'),
                         child: const Text('Create account'),
@@ -241,6 +299,12 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           color: Colors.grey[600],
                         ),
                       ),
+=======
+                      TextButton(onPressed: () => Navigator.pushNamed(context, '/signup'), child: const Text('Create account')),
+                      TextButton(onPressed: () {}, child: const Text('Forgot password?')),
+                      const SizedBox(height: 8),
+                      Text('By continuing you agree to our Terms & Privacy', textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                     ],
                   ),
                 ),
@@ -273,6 +337,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
             else
+<<<<<<< HEAD
               Image.asset(
                 'assets/images/google_logo.png',
                 width: 24,
@@ -282,6 +347,12 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                   backgroundColor: Colors.white,
                   child: Text('G', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
+=======
+              const CircleAvatar(
+                radius: 14,
+                backgroundColor: Colors.white,
+                child: Text('G', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               ),
             const SizedBox(width: 12),
             Text(
@@ -315,6 +386,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
         child: Center(
           child: onTap == null
               ? const SizedBox(
+<<<<<<< HEAD
             width: 20,
             height: 20,
             child: CircularProgressIndicator(
@@ -322,6 +394,15 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
               valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
             ),
           )
+=======
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                  ),
+                )
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
               : Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         ),
       ),

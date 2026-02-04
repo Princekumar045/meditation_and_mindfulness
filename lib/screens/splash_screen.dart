@@ -44,7 +44,11 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: const [
+<<<<<<< HEAD
                 Icon(Icons.spa, size: 96, color: Colors.white),
+=======
+                Icon(Icons.self_improvement, size: 96, color: Colors.white),
+>>>>>>> bef4811d57711db731ee1d3273dab62ee3f2d7e9
                 SizedBox(height: 16),
                 Text('MindEase',
                     style: TextStyle(
